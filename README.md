@@ -1,1 +1,26 @@
 # landing-page-guide-technique
+
+Page de vente du guide **« Gagner au technique »** (UrbanFlow Académie).
+
+Un seul fichier, `index.html`, autonome : il suffit de l'héberger tel quel
+(GitHub Pages, Netlify, Vercel ou tout hébergement web).
+
+## Réglages
+
+En fin de fichier, le bloc `CONFIG` regroupe ce qui change le plus souvent :
+
+| Champ          | Rôle                                                        |
+| -------------- | ----------------------------------------------------------- |
+| `prix`         | Prix affiché (actuellement le prix promotionnel)            |
+| `prixBarre`    | Prix initial barré ; `""` pour ne plus afficher la promo     |
+| `lienPaiement` | Lien de la boutique de paiement                             |
+| `lienExtrait`  | Lien de téléchargement de l'extrait gratuit                 |
+| `whatsapp`     | Numéro international sans `+` ni espaces                    |
+| `email`        | Adresse de contact                                          |
+
+Un champ vide masque l'élément correspondant ; les boutons renvoient alors
+vers la section Contact.
+
+## Publier avec GitHub Pages
+
+Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
