@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplomb</title>
+<meta name="claude:search" content="Application d'entraînement quotidien en français pour ingénieurs en génie civil. On y joue à des mini-jeux de vocabulaire technique, conversation de chantier, écrit, calcul mental et mémoire, avec niveaux et suivi des erreurs. Un immeuble en construction sur fond jaune montre la progression. Brain training, quiz, similaire à Elevate.">
+<meta name="description" content="Cinq minutes par jour pour affûter vocabulaire, conversation, écrit, calcul et mémoire d'ingénieur en génie civil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#F3BE3E,#14213D);--sky-ink:light-dark(#14213D,#F6F1E4);
+--bg:light-dark(#FFFFFF,#0D172C);--ink:light-dark(#14213D,#F1ECE0);--mute:light-dark(#4D5667,#B6BDCB);
+--soft:light-dark(#F4F1EA,#1B2A4A);--line:light-dark(#D9D2C2,#38486B);
+--wall:light-dark(#14213D,#2A3C63);--slab:light-dark(#FFFFFF,#C9CEDA);--lit:#FFD867;--off:light-dark(#33446B,#3E527E);
+--clay:light-dark(#A84720,#E98A5F);--good:light-dark(#1F6B45,#7FD3A5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;font-weight:800}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+h2:focus{outline:none}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+.main{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:14px 26px;font-weight:700}
+.line{background:none;border:2px solid currentColor;border-radius:10px;padding:10px 20px;font-weight:600}
+
+#sky{background:var(--sky);color:var(--sky-ink);overflow:clip}
+#sky .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;padding-top:32px}
+#pitch{padding-bottom:48px;align-self:center;display:grid;gap:20px;justify-items:start}
+#pitch .name{font:800 22px Montserrat,sans-serif}
+#sky .main{background:var(--sky-ink);color:var(--sky)}
+#plan{font-weight:600}
+#site{position:relative;padding-top:clamp(150px,18vw,200px)}
+#crane{position:absolute;right:0;bottom:0;height:100%;width:100%;pointer-events:none}
+#floors{position:relative;width:84%}
+.floor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;width:100%;padding:10px 14px 12px;background:var(--wall);color:#fff;border:0;border-top:9px solid var(--slab);text-align:left;align-items:center}
+.floor:hover{filter:brightness(1.18)}
+.floor b{font-family:Montserrat,sans-serif}.floor small{font-size:14px;font-variant-numeric:tabular-nums}
+.win{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.win i{height:20px;background:var(--off)}.win i.on{background:var(--lit)}
+#ground{height:18px;background:var(--clay)}
+
+#below{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-block:48px}
+#below section{display:grid;gap:18px;align-content:start}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:14px}
+#week i{display:block;height:44px;background:var(--soft);margin-bottom:6px;border-radius:4px}
+#week .on i{background:var(--clay)}
+label.sw{display:flex;gap:12px;align-items:center;min-height:44px}
+label.sw input{width:22px;height:22px;accent-color:var(--clay)}
+#miss{list-style:none;margin:0;padding:0}
+#miss li{padding:12px 0;border-top:1px solid var(--line)}#miss li p{color:var(--mute);font-size:16px}
+.mute{color:var(--mute)}
+
+#play .in{max-width:760px;padding-block:20px 48px;display:grid;gap:22px}
+#top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--clay)}
+#q{min-height:84px;text-wrap:balance}
+#opts{display:grid;gap:12px}
+#opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--soft);border:2px solid transparent;border-radius:10px;padding:14px 18px;text-align:left;font-weight:500;overflow-wrap:anywhere}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.yes{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}.opt.no{border-color:var(--clay);text-decoration:line-through}
+#words{display:flex;flex-wrap:wrap;gap:8px}
+#words .opt{padding:8px 12px;font-size:20px}
+#calc{display:grid;gap:12px;max-width:380px}
+#out{background:var(--soft);border-radius:10px;padding:14px 18px;font:700 30px Montserrat,sans-serif;display:flex;justify-content:space-between;gap:12px;min-height:72px;align-items:center}
+#out small{font:500 17px Inter,sans-serif}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pad button{background:var(--soft);border:0;border-radius:10px;font-weight:700;font-size:20px;min-height:54px}
+table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}td:first-child,td:last-child{white-space:nowrap;font-weight:600}
+#say{display:grid;gap:8px;justify-items:start}#say b{font:800 21px Montserrat,sans-serif}#say .main{margin-top:8px}
+#say .g{color:var(--good)}#say .b{color:var(--clay)}
+#end{display:grid;gap:22px;justify-items:start}#end strong{font:800 clamp(56px,12vw,88px)/1 Montserrat,sans-serif}
+#end .row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:680px){
+#sky .in,#below{grid-template-columns:minmax(0,1fr);gap:12px}#below{gap:44px}
+#pitch{padding-bottom:0}#site{padding-top:110px}#floors{width:88%}
+#opts.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main id="home">
+  <div id="sky"><div class="in">
+    <div id="pitch">
+      <p class="name">Aplomb</p>
+      <h1>Cinq minutes pour garder l'aplomb</h1>
+      <p>L'entraînement quotidien des ingénieurs en génie civil : les mots, la parole, l'écrit, le calcul et la mémoire.</p>
+      <p id="plan"></p>
+      <button class="main" id="go"></button>
+    </div>
+    <div id="site">
+      <svg id="crane" viewBox="0 0 400 560" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+        <path d="M366 1200V56M388 1200V56M366 1190L388 1168 366 1146 388 1124 366 1102 388 1080 366 1058 388 1036 366 1014 388 992 366 970 388 948 366 926 388 904 366 882 388 860 366 838 388 816 366 794 388 772 366 750 388 728 366 706 388 684 366 662 388 640 366 618 388 596 366 574 388 552 366 530 388 508 366 486 388 464 366 442 388 420 366 398 388 376 366 354 388 332 366 310 388 288 366 266 388 244 366 222 388 200 366 178 388 156 366 134 388 112 366 90 388 68"/>
+        <path d="M400 56H40L58 38H366M58 38L76 56 94 38 112 56 130 38 148 56 166 38 184 56 202 38 220 56 238 38 256 56 274 38 292 56 310 38 328 56 346 38 366 56M377 10L200 38M377 10V56"/>
+        <path d="M120 56V92M120 92L92 108M120 92L148 108" stroke-width="2.5"/>
+        <path d="M84 108H156V118H84Z" fill="currentColor"/>
+      </svg>
+      <div id="floors"></div>
+    </div>
+  </div><div id="ground"></div></div>
+  <div class="in" id="below">
+    <section>
+      <h2>Ta semaine</h2>
+      <div id="week"></div>
+      <p id="streak"></p>
+      <label class="sw"><input type="checkbox" id="chrono"> Jouer avec le chronomètre</label>
+    </section>
+    <section>
+      <h2>À revoir</h2>
+      <p id="nomiss" class="mute">Tes erreurs apparaîtront ici avec leur explication, et reviendront en priorité dans les séances.</p>
+      <ul id="miss"></ul>
+    </section>
+  </div>
+</main>
+<main id="play" hidden><div class="in">
+  <div id="top"><span id="where"></span><button class="line" id="quit">Quitter</button></div>
+  <div id="ask">
+    <div id="bar"><i></i></div>
+    <p id="how" class="mute" style="margin-top:18px"></p>
+    <h2 id="q" tabindex="-1" style="margin-block:8px 18px"></h2>
+    <div id="body"></div>
+  </div>
+  <div id="say" role="status"></div>
+  <div id="end" hidden></div>
+</div></main>
+<script src="contenu.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
+const JEUX = {
+  mem:{ nom:"Mémoire", how:"Retiens le carnet de visite", s:20 },
+  mat:{ nom:"Maths", how:"Calcule de tête", s:60 },
+  ecr:{ nom:"Écrit", how:"Touche le mot fautif", s:30 },
+  con:{ nom:"Conversation", how:"Choisis la meilleure réponse", s:45 },
+  voc:{ nom:"Vocabulaire", how:"Trouve le mot juste", s:20 },
+};
+const IDS = Object.keys(JEUX), BANQUE = { voc:VOCABULAIRE, con:CONVERSATION, ecr:ECRIT, mat:CALCULS };
+const vide = () => ({ idx:Object.fromEntries(IDS.map(k => [k,200])), jours:{}, vu:{}, rate:{}, chrono:true });
+let S = vide();
+try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || "{}") }; } catch {}
+const save = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
+const jour = (d = 0) => { const t = new Date(); t.setDate(t.getDate() - d); return [t.getFullYear(), t.getMonth()+1, t.getDate()].map(x => String(x).padStart(2,"0")).join("-"); };
+const mix = t => { t = [...t]; for (let i = t.length; i > 1;) { const j = Math.floor(Math.random()*i--); [t[i],t[j]] = [t[j],t[i]]; } return t; };
+const niveau = k => S.idx[k] < 400 ? 1 : S.idx[k] < 700 ? 2 : 3;
+
+// Séance du jour : trois domaines, en tournant sur les cinq
+const seance = () => { const n = Math.floor(new Date(jour()+"T12:00").getTime() / 864e5); return [0,1,2].map(i => IDS[(n*3+i) % 5]); };
+const reste = () => seance().filter(k => !(S.jours[jour()] || []).includes(k));
+
+function accueil() {
+  $("home").hidden = false; $("play").hidden = true;
+  const r = reste();
+  $("plan").textContent = r.length ? "Au programme : " + r.map(k => JEUX[k].nom.toLowerCase()).join(", ") + "." : "Séance du jour terminée. Touche un étage pour continuer.";
+  $("go").textContent = !r.length ? "Refaire une séance" : r.length < 3 ? "Reprendre la séance" : "Commencer la séance";
+  $("floors").innerHTML = IDS.map(k => `<button class="floor" data-k="${k}"><b>${JEUX[k].nom}</b><small>${S.idx[k]} / 1000</small><span class="win" aria-hidden="true">${Array.from({length:10},(_,i) => `<i class="${i < Math.floor(S.idx[k]/100) ? "on" : ""}"></i>`).join("")}</span></button>`).join("");
+  $("week").innerHTML = [6,5,4,3,2,1,0].map(d => { const t = new Date(); t.setDate(t.getDate()-d); const on = !!S.jours[jour(d)]; return `<div class="${on ? "on" : ""}"><i role="img" aria-label="${on ? "entraîné" : "pas d'entraînement"}"></i>${t.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div>`; }).join("");
+  let n = 0, d = S.jours[jour()] ? 0 : 1; while (S.jours[jour(d++)]) n++;
+  $("streak").textContent = n ? `${n} jour${n > 1 ? "s" : ""} d'affilée.` : "Joue aujourd'hui pour lancer ta série.";
+  $("chrono").checked = S.chrono;
+  const m = Object.values(S.rate).slice(-6).reverse();
+  $("nomiss").hidden = !!m.length;
+  $("miss").innerHTML = m.map(x => `<li><b>${x.t}</b><p>${x.w}</p></li>`).join("");
+}
+
+// Tirage : erreurs passées d'abord, puis questions les moins vues, au niveau atteint
+function tirer(k) {
+  if (k === "mem") return carnet();
+  const n = niveau(k); let dispo = mix(BANQUE[k].filter(x => x.n <= n));
+  // Trop peu d'exercices à ce niveau : les calculs se répètent avec d'autres nombres, le reste pioche au niveau suivant
+  if (dispo.length < PAR_JEU) dispo = k === "mat" ? [...dispo, ...mix(dispo)] : mix(BANQUE[k].filter(x => x.n <= n+1));
+  const poids = x => (S.rate[x.id] ? -100 : 0) + (S.vu[x.id] || 0)*2 - x.n;
+  return mix(dispo.sort((a,b) => poids(a)-poids(b)).slice(0,PAR_JEU)).map(x => {
+    if (k === "mat") return { id:x.id, tol:.01, ...x.f() };
+    if (k === "ecr") return { ...x };
+    return { ...x, opts:mix([x.ok,...x.non]) };
+  });
+}
+function carnet() {
+  const n = niveau("mem") + 3, c = mix(RELEVE.constats), m = mix(RELEVE.mesures);
+  let pk = al(1,30)*1000;
+  const L = Array.from({length:n},(_,i) => { pk += al(50,450,25); return { p:`PK ${Math.floor(pk/1000)}+${String(pk%1000).padStart(3,"0")}`, c:c[i], m:m[i] }; });
+  const f = [["Quel constat au {p} ?","p","c"],["Quelle mesure pour « {c} » ?","c","m"],["À quel PK se trouve « {c} » ?","c","p"]];
+  const paires = mix(L.flatMap((l,i) => f.map(g => [l,g]))).slice(0,PAR_JEU);
+  return paires.map(([l,[q,de,vers]],i) => ({ carnet:i ? null : L, q:q.replace(`{${de}}`,l[de]), ok:l[vers], opts:mix([l[vers],...mix(L.filter(x => x !== l).map(x => x[vers])).slice(0,3)]), why:`${l.p} : ${l.c.toLowerCase()}, ${l.m}.` }));
+}
+
+let G = null, tic = 0;
+const lancer = file => { G = { file, k:file[0], i:0, q:tirer(file[0]), ok:0, tot:0, n:0, av:{...S.idx} }; $("home").hidden = true; $("play").hidden = false; question(); scrollTo(0,0); };
+function compte(s, fin) {
+  clearInterval(tic); let t = s; const b = $("bar").firstChild; b.style.width = "100%"; $("bar").style.visibility = S.chrono ? "" : "hidden";
+  G.vite = () => S.chrono ? t/s : 0;
+  if (S.chrono) tic = setInterval(() => { if (document.hidden) return; t -= .1; b.style.width = Math.max(0,t/s*100)+"%"; if (t <= 0) { clearInterval(tic); fin(); } }, 100);
+}
+function question() {
+  const k = G.k, x = G.q[G.i], J = JEUX[k];
+  G.fini = false; $("ask").hidden = false; $("end").hidden = true; $("say").innerHTML = "";
+  $("where").innerHTML = `<b>${J.nom}</b> · ${G.i+1} sur ${G.q.length}`; $("how").textContent = J.how;
+  if (x.carnet && !G.lu) {
+    $("q").textContent = "Observe ces relevés";
+    $("body").innerHTML = `<table><tbody>${x.carnet.map(l => `<tr><td>${l.p}</td><td>${l.c}</td><td>${l.m}</td></tr>`).join("")}</tbody></table><button class="main" id="lu" style="margin-top:20px">J'ai mémorisé</button>`;
+    const suite = () => { G.lu = true; question(); };
+    $("lu").onclick = suite; compte(x.carnet.length*6, suite); $("q").focus(); return;
+  }
+  if (k === "mem") $("how").textContent = "Réponds de mémoire";
+  $("q").textContent = k === "ecr" ? "Une erreur s'est glissée dans cette phrase" : x.q;
+  if (k === "mat") {
+    G.v = "";
+    $("body").innerHTML = `<div id="calc"><div id="out"><span id="val" aria-live="polite">0</span><small>${x.u}</small></div><div id="pad">${[7,8,9,4,5,6,1,2,3,",",0,"←"].map(c => `<button data-c="${c}"${c === "←" ? ' aria-label="Effacer"' : ""}>${c}</button>`).join("")}</div><button class="main" id="val-ok">Valider</button></div>`;
+    $("pad").onclick = e => e.target.dataset.c && touche(e.target.dataset.c);
+    $("val-ok").onclick = () => touche("ok");
+  } else {
+    const mots = k === "ecr" ? x.q.match(/[\p{L}'’\-]+['’](?=\p{L})|[\p{L}\-]+|[.,]/gu) : x.opts;
+    $("body").innerHTML = `<div id="${k === "ecr" ? "words" : "opts"}" class="${k === "con" ? "" : "two"}"></div>`;
+    const box = $("body").firstChild;
+    mots.forEach(m => { const b = document.createElement(/^[.,]$/.test(m) ? "span" : "button"); b.textContent = m; if (b.tagName === "BUTTON") { b.className = "opt"; b.onclick = () => repondre(m, b); } box.append(b); });
+  }
+  compte(J.s, () => repondre(null)); $("q").focus();
+}
+function touche(c) {
+  if (!G || G.fini || G.k !== "mat" || !$("val")) return;
+  if (c === "ok") { if (G.v) repondre(parseFloat(G.v.replace(",","."))); return; }
+  if (c === "←") G.v = G.v.slice(0,-1);
+  else if (G.v.length < 9 && !(c === "," && G.v.includes(","))) G.v += c === "," && !G.v ? "0," : c;
+  $("val").textContent = G.v || "0";
+}
+function repondre(r, b) {
+  if (G.fini) return; G.fini = true; clearInterval(tic);
+  const k = G.k, x = G.q[G.i], bon = k === "mat" ? r !== null && Math.abs(r-x.r) <= Math.abs(x.r)*x.tol + 1e-6 : r === (k === "ecr" ? x.mot : x.ok);
+  $("body").querySelectorAll("button").forEach(e => { e.disabled = true; if (k !== "mat" && e.textContent === (k === "ecr" ? x.mot : x.ok)) e.classList.add("yes"); });
+  if (!bon && b) b.classList.add("no");
+  G.n++; if (bon) G.ok++;
+  S.idx[k] = Math.max(0, Math.min(1000, S.idx[k] + (bon ? 14 + Math.round(8*G.vite()) : -10)));
+  if (x.id) {
+    S.vu[x.id] = (S.vu[x.id] || 0) + 1; delete S.rate[x.id];
+    if (!bon) S.rate[x.id] = { t:k === "ecr" ? `« ${x.mot} » s'écrit ici « ${x.ok} »` : k === "voc" ? x.ok : x.q, w:k === "con" ? `« ${x.ok} » ${x.why}` : k === "voc" ? `${x.q} ${x.why}` : x.why };
+  }
+  save();
+  const fin = G.i + 1 === G.q.length;
+  $("say").innerHTML = `<b class="${bon ? "g" : "b"}">${bon ? "Exact" : r === null ? "Temps écoulé" : "Pas tout à fait"}</b><p>${k === "ecr" ? `Il faut écrire « ${x.ok} ». ` : ""}${x.why}</p><button class="main" id="next">${fin ? "Terminer" : "Suivant"}</button>`;
+  $("next").onclick = suivant; $("next").focus(); $("say").scrollIntoView({ block:"nearest" });
+}
+function suivant() {
+  if (++G.i < G.q.length) return question();
+  const j = S.jours[jour()] = S.jours[jour()] || []; if (!j.includes(G.k)) j.push(G.k); save();
+  bilan();
+}
+function bilan() {
+  const k = G.k, d = S.idx[k]-G.av[k], suite = G.file.slice(1);
+  G.bilan = true; $("ask").hidden = true; $("say").innerHTML = ""; $("where").innerHTML = `<b>${JEUX[k].nom}</b>`;
+  $("end").hidden = false;
+  $("end").innerHTML = `<h2 tabindex="-1">${G.ok === G.n ? "Sans faute" : G.ok >= 3 ? "Solide" : "On consolide"}</h2><strong>${G.ok}/${G.n}</strong><p>Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${niveau(k)} sur 3.</p><div class="row"><button class="main" id="e1">${suite.length ? "Continuer : " + JEUX[suite[0]].nom : "Voir le chantier"}</button><button class="line" id="e2">Rejouer</button></div>`;
+  $("e1").onclick = () => suite.length ? lancer(suite) : quitter();
+  $("e2").onclick = () => lancer(G.file);
+  $("end").firstChild.focus();
+}
+function quitter() { clearInterval(tic); G = null; accueil(); scrollTo(0,0); }
+
+$("go").onclick = () => lancer(reste().length ? reste() : seance());
+$("floors").onclick = e => { const b = e.target.closest(".floor"); if (b) lancer([b.dataset.k]); };
+$("quit").onclick = quitter;
+$("chrono").onchange = e => { S.chrono = e.target.checked; save(); };
+addEventListener("keydown", e => {
+  if (!G || G.k !== "mat" || G.fini || e.ctrlKey || e.metaKey) return;
+  if (/^[0-9]$/.test(e.key)) touche(e.key);
+  else if (e.key === "," || e.key === ".") touche(",");
+  else if (e.key === "Backspace") touche("←");
+  else if (e.key === "Enter" && !e.target.closest("button")) { e.preventDefault(); touche("ok"); }
+});
+
+// Reprise de la partie si la page se recharge pendant le jeu (hébergement claude.ai)
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ G:G && JSON.parse(JSON.stringify(G)) }));
+const demarrer = d => { accueil(); if (d?.G) { G = d.G; if (G.fini && !G.bilan) { G.fini = false; if (++G.i >= G.q.length) { G.i--; G.bilan = true; } } $("home").hidden = true; $("play").hidden = false; G.bilan ? bilan() : question(); } };
+hot?.ready ? hot.ready(demarrer) : demarrer(hot?.data);
+}
+</script>
+</body>
+</html>

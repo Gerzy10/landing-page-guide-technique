@@ -24,3 +24,12 @@ vers la section Contact.
 ## Publier avec GitHub Pages
 
 Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+
+## Application « Aplomb » (prototype)
+
+`app/` contient un prototype d'entraînement quotidien pour ingénieurs en génie
+civil : vocabulaire, conversation, écrit, maths et mémoire. Ouvrir
+`app/index.html` ; aucune installation nécessaire.
+
+Les exercices sont dans `app/contenu.js` : ajouter une ligne suffit pour ajouter
+une question. La progression est enregistrée dans le navigateur de l'utilisateur.
