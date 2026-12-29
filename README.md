@@ -32,5 +32,6 @@ d'ouvrages, situations de chantier, estimations rapides, expression, vocabulaire
 écrit, maths et mémoire. Ouvrir
 `app/index.html` ; aucune installation nécessaire.
 
-Les exercices sont dans `app/contenu.js` et `app/expert.js` : ajouter une ligne suffit pour ajouter
+Les exercices sont dans `app/contenu.js`, `app/expert.js` et
+`app/afrique.js` (histoires d'ouvrages africains) : ajouter une ligne suffit pour ajouter
 une question. La progression est enregistrée dans le navigateur de l'utilisateur.

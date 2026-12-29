@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplomb</title>
-<meta name="claude:search" content="Application en français pour devenir expert en génie civil. On y lit de grandes histoires d'ouvrages, on tranche des situations de chantier, on s'exerce aux estimations rapides, à l'expression, au vocabulaire, à l'écrit, au calcul et à la mémoire. Un immeuble en construction sur fond jaune montre la progression. Brain training, quiz, similaire à Elevate.">
+<meta name="claude:search" content="Application en français pour devenir expert en génie civil. On y lit de grandes histoires d'ouvrages, africains et d'ailleurs, on tranche des situations de chantier, on s'exerce aux estimations rapides, à l'expression, au vocabulaire, à l'écrit, au calcul et à la mémoire. Un immeuble en construction sur fond jaune montre la progression. Brain training, quiz, similaire à Elevate.">
 <meta name="description" content="Histoires d'ouvrages, situations de chantier, estimations rapides et art de s'exprimer : l'entraînement quotidien pour devenir expert en génie civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,9 +56,9 @@ label.sw input{width:22px;height:22px;accent-color:var(--clay)}
 #miss{list-style:none;margin:0;padding:0}
 #miss li{padding:12px 0;border-top:1px solid var(--line)}#miss li p{color:var(--mute);font-size:16px}
 #lib{background:var(--soft)}#lib .in{padding-block:48px;display:grid;gap:22px}
-#tales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px;margin-bottom:26px}
-#tales button{display:grid;gap:2px;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;text-align:left;align-content:start}
-#tales b{font-size:18px}#tales button:hover b{text-decoration:underline}#tales span{color:var(--mute);font-size:15px}#tales .done{color:var(--good);font-weight:600}
+.tales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px;margin-bottom:26px}
+.tales button{display:grid;gap:2px;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;text-align:left;align-content:start}
+.tales b{font-size:18px}.tales button:hover b{text-decoration:underline}.tales span{color:var(--mute);font-size:15px}.tales .done{color:var(--good);font-weight:600}
 #rules{margin:0;columns:2 340px;column-gap:40px}#rules div{break-inside:avoid;padding-bottom:18px}#rules dt{font-weight:700}#rules dd{margin:2px 0 0;color:var(--mute)}
 .tale{display:grid;gap:16px;font-size:18px;line-height:1.6;justify-items:start}.tale .key{background:var(--sky);color:var(--sky-ink);padding:18px 20px;border-radius:10px;font-weight:600}.tale a{color:var(--clay);font-size:15px}
 .ctx{margin-bottom:16px}
@@ -128,8 +128,10 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
     </section>
   </div>
   <div id="lib"><div class="in">
-    <h2>Les histoires</h2>
-    <div id="tales"></div>
+    <h2>Histoires d'ouvrages africains</h2>
+    <div class="tales" id="tales-af"></div>
+    <h2>Histoires d'ailleurs</h2>
+    <div class="tales" id="tales"></div>
     <h2>Parler comme un ingénieur</h2>
     <dl id="rules"></dl>
   </div></div>
@@ -147,6 +149,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
 </div></main>
 <script src="contenu.js"></script>
 <script src="expert.js"></script>
+<script src="afrique.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
@@ -183,7 +186,7 @@ function accueil() {
   const moy = Math.round(IDS.reduce((a,k) => a+S.idx[k],0) / IDS.length), g = GRADES.findLastIndex(x => moy >= x[0]), h = GRADES[g+1];
   $("grade").textContent = GRADES[g][1];
   $("next-grade").textContent = `Indice moyen ${moy} sur 1000.` + (h ? ` Prochain grade : ${h[1]}, à ${h[0]}.` : "");
-  $("tales").innerHTML = HISTOIRES.map(x => `<button data-h="${x.id}"><b>${x.titre}</b><span>${x.lieu}${S.vu[x.id] ? ' · <span class="done">lue</span>' : ""}</span></button>`).join("");
+  for (const [i,af] of [["tales-af",true],["tales",false]]) $(i).innerHTML = HISTOIRES.filter(x => !!x.af === af).map(x => `<button data-h="${x.id}"><b>${x.titre}</b><span>${x.lieu}${S.vu[x.id] ? ' · <span class="done">lue</span>' : ""}</span></button>`).join("");
   $("rules").innerHTML = Object.values(REGLES).map(([t,d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
   $("week").innerHTML = [6,5,4,3,2,1,0].map(d => { const t = new Date(); t.setDate(t.getDate()-d); const on = !!S.jours[jour(d)]; return `<div class="${on ? "on" : ""}"><i role="img" aria-label="${on ? "entraîné" : "pas d'entraînement"}"></i>${t.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div>`; }).join("");
   let n = 0, d = S.jours[jour()] ? 0 : 1; while (S.jours[jour(d++)]) n++;
@@ -308,7 +311,7 @@ function quitter() { clearInterval(tic); G = null; accueil(); scrollTo(0,0); }
 
 $("go").onclick = () => lancer(reste().length ? reste() : seance());
 $("floors").onclick = e => { const b = e.target.closest(".floor"); if (b) lancer([b.dataset.k]); };
-$("tales").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
+$("tales-af").onclick = $("tales").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
 $("quit").onclick = quitter;
 $("chrono").onchange = e => { S.chrono = e.target.checked; save(); };
 addEventListener("keydown", e => {
