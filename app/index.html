@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplomb</title>
-<meta name="claude:search" content="Application en français pour devenir expert en génie civil. On y lit de grandes histoires d'ouvrages, africains et d'ailleurs, on tranche des situations de chantier, on s'exerce aux estimations rapides, à l'expression, au vocabulaire, à l'écrit, au calcul et à la mémoire. Cartes et écrans pleins de couleurs vives, une teinte par compétence, avec onglets et profil. Brain training, quiz, similaire à Elevate.">
+<meta name="claude:search" content="Application en français pour devenir expert en génie civil. On y écoute des conversations de chantier et des histoires lues à voix haute, avec lecteur audio intégré, puis on répond. On y lit de grandes histoires d'ouvrages, africains et d'ailleurs, on tranche des situations de chantier, on s'exerce aux estimations rapides, à l'expression, au vocabulaire, à l'écrit, au calcul et à la mémoire. Cartes et écrans pleins de couleurs vives, une teinte par compétence, avec onglets et profil. Brain training, quiz, similaire à Elevate.">
 <meta name="description" content="Histoires d'ouvrages, situations de chantier, estimations rapides et art de s'exprimer : l'entraînement quotidien pour devenir expert en génie civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@ h2:focus{outline:none}
 
 /* couleurs des compétences */
 [data-k]{background:var(--c);color:var(--on)}
-[data-k=his]{--c:#FF7A6B;--on:#14203A}[data-k=sit]{--c:#0B7A88;--on:#fff}[data-k=est]{--c:#FFC640;--on:#14203A}[data-k=con]{--c:#6645C4;--on:#fff}
+[data-k=his]{--c:#FF7A6B;--on:#14203A}[data-k=sit]{--c:#0B7A88;--on:#fff}[data-k=eco]{--c:#C3E04A;--on:#14203A}[data-k=est]{--c:#FFC640;--on:#14203A}[data-k=con]{--c:#6645C4;--on:#fff}
 [data-k=mem]{--c:#C2337A;--on:#fff}[data-k=mat]{--c:#1F62D0;--on:#fff}[data-k=ecr]{--c:#7CC8FF;--on:#14203A}[data-k=voc]{--c:#4FD1A5;--on:#14203A}
 
 /* onglets */
@@ -60,7 +60,7 @@ h2:focus{outline:none}
 #go{justify-self:center;min-width:min(100%,320px)}
 
 /* jeux */
-#games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .meter{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 25%,transparent);margin-top:10px;overflow:hidden}
 .meter i{display:block;height:100%;background:currentColor;border-radius:4px}
 
@@ -84,11 +84,21 @@ label.sw input{width:24px;height:24px;accent-color:#1F62D0}
 #miss{list-style:none;margin:0;padding:0}
 #miss li{padding:14px 0;border-top:1px solid var(--line)}#miss li p{color:var(--mute);font-size:16px}
 
+/* lecteur audio intégré */
+.lect{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:#fff;color:var(--navy);border-radius:22px;padding:14px 18px;width:100%}
+.lect .pp{width:64px;height:64px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;padding:0}
+.lect input{width:100%;height:28px;margin:0;accent-color:var(--navy);cursor:pointer}
+.lect .v{border:2px solid #DDE2EC;border-radius:99px;background:none;padding:0 12px;font-weight:700}
+.lect small{display:block;font-size:15px;font-variant-numeric:tabular-nums}.lect .err{grid-column:1/-1;color:var(--bad);font-weight:600}
+#ecran{display:grid;gap:18px;justify-items:center}#ecran svg.ill{width:min(100%,340px)}
+.txt{display:grid;gap:12px;width:100%}.txt p b{display:block;font-size:15px}
+#re{justify-self:start;margin-bottom:16px}
+
 /* jeu, pleine couleur */
 #play{min-height:100vh}
 #play .in{max-width:720px;padding-block:18px 48px;display:grid;gap:22px}
 #play .main{background:var(--on);color:var(--c)}
-#play[data-k=est] .main,#play[data-k=his] .main,#play[data-k=ecr] .main,#play[data-k=voc] .main{color:#fff}
+#play[data-k=est] .main,#play[data-k=eco] .main,#play[data-k=his] .main,#play[data-k=ecr] .main,#play[data-k=voc] .main{color:#fff}
 #top{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;text-align:center}
 #quit{width:48px;padding:0;border:0;background:none;border-radius:50%;display:grid;place-items:center}
 #bar{height:10px;background:color-mix(in srgb,var(--on) 25%,transparent);border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--on);border-radius:5px}
@@ -134,7 +144,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 #week{grid-template-columns:repeat(7,minmax(0,1fr));width:100%}#head>div{width:100%}
 #today{grid-template-columns:minmax(0,1fr);gap:12px}
 #today .card{min-height:0;grid-template-columns:42% minmax(0,1fr);align-items:center}#today .card .t{padding:16px 14px 16px 4px}
-#games{gap:12px}#games .card .t{padding:4px 14px 16px}#games b{font-size:18px}
+#games .card:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}#games{gap:12px}#games .card .t{padding:4px 14px 16px}#games b{font-size:18px}
 .tales,#rules,#opts.two{grid-template-columns:minmax(0,1fr)}}
 #tabs nav{display:flex;gap:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -174,6 +184,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
     <h2>À revoir</h2>
     <p id="nomiss" class="mute">Tes erreurs apparaîtront ici avec leur explication, et reviendront en priorité dans les séances.</p>
     <ul id="miss"></ul>
+    <p class="mute" style="font-size:15px">Voix de synthèse Piper, d'après les corpus <a href="https://datashare.ed.ac.uk/handle/10283/2353" style="color:inherit">SIWIS</a> (CC BY 4.0) et <a href="https://github.com/marytts/upmc-pierre-data" style="color:inherit">UPMC Pierre</a> (CC BY-SA 4.0).</p>
   </div>
 </main>
 <main id="play" hidden><div class="in">
@@ -191,11 +202,13 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 <script src="contenu.js"></script>
 <script src="expert.js"></script>
 <script src="afrique.js"></script>
+<script src="ecoute.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
 const JEUX = {
   his:{ nom:"Histoires", but:"Une histoire vraie, puis trois questions pour en garder la leçon.", how:"Ce qu'il faut en retenir", s:0 },
+  eco:{ nom:"Écoute", but:"Écoute une conversation ou une histoire, puis réponds sans la lire.", how:"Réponds d'après ce que tu as entendu", s:0 },
   sit:{ nom:"Situations", but:"Trois décisions à prendre. Chacune a une conséquence.", how:"Que décides-tu ?", s:0 },
   est:{ nom:"Estimations", but:"Trouve l'ordre de grandeur, à 25 % près.", how:"Vise l'ordre de grandeur, à 25 % près", s:60 },
   con:{ nom:"Expression", but:"Choisis la phrase la plus claire et la plus juste.", how:"Choisis la meilleure formulation", s:45 },
@@ -215,8 +228,8 @@ const mix = t => { t = [...t]; for (let i = t.length; i > 1;) { const j = Math.f
 const insec = t => t.replace(/ ([:;?!»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 const niveau = k => S.idx[k] < 400 ? 1 : S.idx[k] < 700 ? 2 : 3;
 
-// Séance du jour : un récit ou une situation, une estimation, l'expression, puis une compétence de base
-const seance = () => { const n = Math.floor(new Date(jour()+"T12:00").getTime() / 864e5); return [n%2 ? "his" : "sit", "est", "con", ["voc","ecr","mat","mem"][n%4]]; };
+// Séance du jour : un récit ou une situation, une écoute, une estimation ou l'expression, puis une compétence de base
+const seance = () => { const n = Math.floor(new Date(jour()+"T12:00").getTime() / 864e5); return [n%2 ? "his" : "sit", "eco", n%2 ? "con" : "est", ["voc","ecr","mat","mem"][n%4]]; };
 const reste = () => seance().filter(k => !(S.jours[jour()] || []).includes(k));
 
 // Illustrations : formes simples dessinées pour Aplomb. f = couleur du texte de la carte, w = blanc
@@ -226,6 +239,7 @@ const f = 'fill="currentColor"', w = 'fill="#fff"', DESSINS = {
   est:`<path d="M30 98H80V148H30Z" ${w}/><path d="M86 98H136V148H86Z" ${f}/><path d="M142 98H192V148H142Z" ${w}/><path d="M58 42H108V92H58Z" ${f} opacity=".35"/><path d="M114 42H164V92H114Z" ${w}/><circle cx="202" cy="58" r="24" ${f}/>`,
   con:`<path d="M26 28H146A14 14 0 0 1 160 42V80A14 14 0 0 1 146 94H70L44 116V94H40A14 14 0 0 1 26 80Z" ${w}/><path d="M112 68H200A14 14 0 0 1 214 82V112A14 14 0 0 1 200 126V146L176 126H112A14 14 0 0 1 98 112V82A14 14 0 0 1 112 68Z" fill="#FFC640"/><path d="M50 48H132V56H50ZM50 64H92V72H50Z" fill="#6645C4"/>`,
   mem:`<path d="M52 26H132V136H52Z" ${f} opacity=".4" transform="rotate(-10 92 80)"/><path d="M88 22H178V136H88Z" ${w}/><path d="M102 42H124V64H102ZM142 74H164V96H142Z" fill="#C2337A"/><path d="M142 42H164V64H142ZM102 74H124V96H102Z" fill="#14203A" opacity=".2"/><path d="M102 108H164V116H102Z" fill="#14203A"/>`,
+  eco:`<path d="M58 92V78A62 62 0 0 1 182 78V92" fill="none" stroke="currentColor" stroke-width="13"/><rect x="42" y="84" width="34" height="52" rx="13" ${w}/><rect x="164" y="84" width="34" height="52" rx="13" ${w}/><path d="M92 100H100V120H92ZM106 86H114V134H106ZM120 96H128V124H120ZM134 104H142V116H134Z" ${f}/>`,
   mat:`<path d="M30 132V36L136 132Z" ${w}/><path d="M54 110V90L78 110Z" fill="#1F62D0"/><circle cx="168" cy="62" r="34" fill="#FFC640"/><path d="M168 62V28A34 34 0 0 1 202 62Z" fill="#14203A"/><path d="M148 116H216V132H148Z" ${f} opacity=".5"/>`,
   ecr:`<path d="M34 24H164V140H34Z" ${w}/><path d="M52 48H146V56H52ZM52 70H146V78H52ZM52 92H104V100H52Z" ${f} opacity=".3"/><path d="M196 24L214 42 134 122 108 130 116 104Z" ${f}/><path d="M180 40L196 24 214 42 198 58Z" fill="#FF7A6B"/>`,
   voc:`<rect x="24" y="50" width="86" height="86" rx="12" ${w}/><rect x="124" y="24" width="86" height="86" rx="12" ${f}/><path d="M44 118L62 68H72L90 118H79L75 106H59L55 118ZM62 97H72L67 82Z" ${f}/><path d="M146 88V46H166A11 11 0 0 1 172 66 12 12 0 0 1 167 88ZM156 62H164A4 4 0 0 0 164 54H156ZM156 80H166A4 4 0 0 0 166 71H156Z" ${w}/>` };
@@ -269,6 +283,12 @@ function tirer(k, h) {
     const x = HISTOIRES.find(e => e.id === h) || moinsVu(HISTOIRES);
     return x.qs.map(([q,ok,non,why],i) => ({ id:x.id+"q"+(i+1), src:x.id, recit:i ? null : x, q, ok, why, opts:mix([ok,...non]) }));
   }
+  if (k === "eco") {
+    const vues = x => S.vu["eco-"+x.id] || 0, x = mix([...DIALOGUES.filter(d => d.n <= niveau(k)), ...HISTOIRES]).sort((a,b) => vues(a)-vues(b) || !!b.dial-!!a.dial);
+    // une fois sur deux une conversation, sinon une histoire
+    const conv = !(S.vu.eco % 2), e = x.find(y => !!y.dial === conv);
+    return e.qs.map(([q,ok,non,why],i) => ({ id:"eco-"+e.id+"q"+(i+1), src:"eco-"+e.id, son:e.id, ecoute:i ? null : e, q, ok, why, opts:mix([ok,...non]) }));
+  }
   if (k === "sit") {
     const x = moinsVu(SITUATIONS.filter(e => e.n <= niveau(k)));
     return x.etapes.map(([q,c],i) => ({ id:x.id+"e"+(i+1), src:x.id, ctx:i ? x.titre : x.ctx, q, ok:c[0][0], why:c[0][2], choix:Object.fromEntries(c.map(e => [e[0],e])), opts:mix(c.map(e => e[0])) }));
@@ -294,6 +314,31 @@ function carnet() {
 }
 
 let G = null, tic = 0;
+
+// Lecteur : un seul élément audio, réutilisé, pour que le son parte dès l'appui sur « Jouer »
+const son = new Audio(); son.preload = "auto"; let finSon = null;
+const charger = id => { const u = `audio/${id}.mp3`; if (son.dataset.u !== u) { son.dataset.u = u; son.src = u; } };
+const lire = () => { const p = son.play(); if (p) p.catch(() => {}); };
+const taire = () => { finSon = null; son.pause(); };
+const mn = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+const LECTEUR = `<div class="lect"><button class="pp" id="pp" aria-label="Écouter"></button><div><input type="range" id="pos" min="0" max="100" step="0.1" value="0" aria-label="Position"><small id="tps">0:00</small></div><button class="v" id="vit" aria-label="Vitesse de lecture"></button><p class="err" id="err" role="alert" hidden>Le son n'a pas pu se charger. Vérifie ta connexion, ou lis le texte.</p></div>`;
+function majSon() {
+  if (!$("pp")) return;
+  $("pp").innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${son.paused ? "M7 4l13 8-13 8z" : "M6 4h4v16H6zM14 4h4v16h-4z"}"/></svg>`;
+  $("pp").setAttribute("aria-label", son.paused ? "Écouter" : "Pause");
+  const d = son.duration || 0; $("pos").value = d ? son.currentTime/d*100 : 0;
+  $("tps").textContent = d ? `${mn(son.currentTime)} / ${mn(d)}` : "Chargement"; $("err").hidden = !son.error;
+  $("vit").textContent = `${String(S.vit || 1).replace(".",",")}×`;
+}
+function brancherSon() {
+  son.playbackRate = son.defaultPlaybackRate = S.vit || 1;
+  $("pp").onclick = () => { if (son.error) { son.load(); } son.paused ? lire() : son.pause(); };
+  $("pos").oninput = e => { if (son.duration) son.currentTime = son.duration*e.target.value/100; };
+  $("vit").onclick = () => { S.vit = { 1:1.25, 1.25:.8, .8:1 }[S.vit || 1]; save(); son.playbackRate = son.defaultPlaybackRate = S.vit; majSon(); };
+  majSon();
+}
+["play","pause","timeupdate","loadedmetadata","error","ended"].forEach(e => son.addEventListener(e, majSon));
+son.addEventListener("ended", () => finSon && finSon());
 const lancer = (file, h) => { G = { file, k:file[0], i:0, q:tirer(file[0], h), ok:0, tot:0, n:0, av:{...S.idx} }; ouvrir(); h ? question() : intro(); scrollTo(0,0); };
 const ouvrir = () => { $("home").hidden = true; $("play").hidden = false; $("play").dataset.k = G.k; };
 function intro() {
@@ -311,11 +356,19 @@ function question() {
   const k = G.k, x = G.q[G.i], J = JEUX[k];
   G.fini = G.intro = false; $("intro").hidden = true; $("ask").hidden = false; $("end").hidden = true; $("say").innerHTML = "";
   $("where").innerHTML = `<b>${J.nom}</b> · ${G.i+1} sur ${G.q.length}`; $("how").textContent = J.how;
+  taire();
+  if (x.ecoute && !G.lu) {
+    const h = x.ecoute, suite = () => { G.lu = true; question(); scrollTo(0,0); };
+    $("where").innerHTML = `<b>${J.nom}</b>`; $("how").textContent = h.dial ? h.lieu : "Histoire · " + h.lieu; $("q").textContent = h.titre;
+    $("body").innerHTML = `<div id="ecran">${dessin("eco").replace("<svg","<svg class='ill'")}${LECTEUR}<p>Les questions arrivent à la fin de l'écoute.</p><button class="main" id="lu" style="margin:0">Passer aux questions</button><button class="line" id="voir">Je ne peux pas écouter : lire le texte</button><div class="sheet txt" id="txt" hidden>${h.dial ? h.dial.map(([v,t]) => `<p><b>${v === "F" ? "Elle" : "Lui"}</b>${insec(t)}</p>`).join("") : h.recit.map(t => `<p>${insec(t)}</p>`).join("")}</div></div>`;
+    $("lu").onclick = suite; $("voir").onclick = () => { $("txt").hidden = !$("txt").hidden; };
+    charger(h.id); if (son.ended || son.currentTime) son.currentTime = 0; brancherSon(); finSon = suite; lire(); compte(0); $("q").focus(); return;
+  }
   if (x.recit && !G.lu) {
     const h = x.recit;
     $("where").innerHTML = `<b>${J.nom}</b>`; $("how").textContent = h.lieu; $("q").textContent = h.titre;
-    $("body").innerHTML = `<div class="sheet tale">${h.recit.map(p => `<p>${p}</p>`).join("")}<p class="key">${h.lecon}</p><a href="${h.src}" target="_blank" rel="noopener">Source et détails (${new URL(h.src).hostname.replace("www.","")})</a></div><button class="main" id="lu">J'ai lu, questionne-moi</button>`;
-    $("lu").onclick = () => { G.lu = true; question(); scrollTo(0,0); }; compte(0); $("q").focus(); return;
+    $("body").innerHTML = `${LECTEUR}<div class="sheet tale" style="margin-top:14px">${h.recit.map(p => `<p>${p}</p>`).join("")}<p class="key">${h.lecon}</p><a href="${h.src}" target="_blank" rel="noopener">Source et détails (${new URL(h.src).hostname.replace("www.","")})</a></div><button class="main" id="lu">J'ai lu, questionne-moi</button>`;
+    $("lu").onclick = () => { G.lu = true; question(); scrollTo(0,0); }; charger(h.id); son.currentTime = 0; brancherSon(); compte(0); $("q").focus(); return;
   }
   if (x.carnet && !G.lu) {
     $("q").textContent = "Observe ces relevés";
@@ -332,9 +385,14 @@ function question() {
     $("val-ok").onclick = () => touche("ok");
   } else {
     const mots = k === "ecr" ? x.q.match(/[\p{L}'’\-]+['’](?=\p{L})|[\p{L}\-]+|[.,]/gu) : x.opts;
-    $("body").innerHTML = `${x.ctx ? `<p class="ctx">${x.ctx}</p>` : ""}<div id="${k === "ecr" ? "words" : "opts"}" class="${k === "voc" || k === "mem" ? "two" : ""}"></div>`;
+    $("body").innerHTML = `${x.ctx ? `<p class="ctx">${x.ctx}</p>` : ""}${x.son ? `<button class="line" id="re">Réécouter</button>` : ""}<div id="${k === "ecr" ? "words" : "opts"}" class="${k === "voc" || k === "mem" ? "two" : ""}"></div>`;
     const box = $("body").lastChild;
     mots.forEach(m => { const b = document.createElement(/^[.,]$/.test(m) ? "span" : "button"); b.textContent = m; if (b.tagName === "BUTTON") { b.className = "opt"; b.onclick = () => repondre(m, b); } box.append(b); });
+  }
+  if (x.son) {
+    charger(x.son); const et = () => { if ($("re")) $("re").textContent = son.paused ? "Réécouter" : "Arrêter"; };
+    $("re").onclick = () => { if (son.paused) { son.currentTime = 0; lire(); } else son.pause(); };
+    son.onplay = son.onpause = et; et();
   }
   compte(J.s, () => repondre(null)); $("q").focus();
 }
@@ -352,10 +410,10 @@ function repondre(r, b) {
   if (!bon && b) b.classList.add(pts ? "mid" : "no");
   G.n++; if (bon) G.ok++;
   S.idx[k] = Math.max(0, Math.min(1000, S.idx[k] + (bon ? 14 + Math.round(8*G.vite()) : pts ? 4 : -10)));
-  if (x.src && !G.i) S.vu[x.src] = (S.vu[x.src] || 0) + 1;
+  if (x.src && !G.i) { S.vu[x.src] = (S.vu[x.src] || 0) + 1; if (k === "eco") S.vu.eco = (S.vu.eco || 0) + 1; }
   if (x.id) {
     S.vu[x.id] = (S.vu[x.id] || 0) + 1; delete S.rate[x.id];
-    if (!bon) S.rate[x.id] = { t:k === "ecr" ? `« ${x.mot} » s'écrit ici « ${x.ok} »` : k === "voc" ? x.ok : x.q, w:k === "con" || k === "sit" || k === "his" ? `« ${x.ok} » ${x.why}` : k === "voc" ? `${x.q} ${x.why}` : x.why };
+    if (!bon) S.rate[x.id] = { t:k === "ecr" ? `« ${x.mot} » s'écrit ici « ${x.ok} »` : k === "voc" ? x.ok : x.q, w:["con","sit","his","eco"].includes(k) ? `« ${x.ok} » ${x.why}` : k === "voc" ? `${x.q} ${x.why}` : x.why };
   }
   save();
   const fin = G.i + 1 === G.q.length;
@@ -371,6 +429,7 @@ function suivant() {
   bilan();
 }
 function bilan() {
+  taire();
   const k = G.k, d = S.idx[k]-G.av[k], suite = G.file.slice(1);
   G.bilan = true; $("ask").hidden = $("intro").hidden = true; $("say").innerHTML = ""; $("where").innerHTML = `<b>${JEUX[k].nom}</b>`;
   $("end").hidden = false;
@@ -379,7 +438,7 @@ function bilan() {
   $("e2").onclick = () => lancer(G.file);
   $("end").firstChild.focus();
 }
-function quitter() { clearInterval(tic); G = null; accueil(); scrollTo(0,0); }
+function quitter() { taire(); clearInterval(tic); G = null; accueil(); scrollTo(0,0); }
 
 $("go").onclick = () => lancer(reste().length ? reste() : seance());
 $("today").onclick = $("games").onclick = e => { const b = e.target.closest(".card"); if (b) lancer([b.dataset.k]); };
