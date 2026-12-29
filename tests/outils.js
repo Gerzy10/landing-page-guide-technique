@@ -8,8 +8,8 @@ const vm = require('node:vm');
 
 const RACINE = path.join(__dirname, '..');
 const APP = path.join(RACINE, 'app');
-const FICHIERS = ['contenu', 'expert', 'afrique', 'ecoute', 'contenu-plus', 'recits-plus', 'exploits', 'ingenieurs', 'horizons', 'complements'];
-const TABLEAUX = ['VOCABULAIRE', 'CONVERSATION', 'ECRIT', 'RELEVES', 'CALCULS', 'HISTOIRES', 'SITUATIONS', 'ESTIMATIONS', 'REGLES', 'REFORMULATIONS', 'DIALOGUES'];
+const FICHIERS = ['contenu', 'expert', 'afrique', 'ecoute', 'contenu-plus', 'recits-plus', 'exploits', 'ingenieurs', 'horizons', 'complements', 'dossiers'];
+const TABLEAUX = ['VOCABULAIRE', 'CONVERSATION', 'ECRIT', 'RELEVES', 'CALCULS', 'HISTOIRES', 'SITUATIONS', 'ESTIMATIONS', 'REGLES', 'REFORMULATIONS', 'DIALOGUES', 'DOSSIERS'];
 const JEUX = ['his', 'eco', 'sit', 'est', 'con', 'mem', 'mat', 'ecr', 'voc'];
 const INDICES = { 1: 200, 2: 350, 3: 550, 4: 750, 5: 900 };
 
@@ -107,7 +107,7 @@ function lireQuestion() {
   if (k === 'mem') return { q, bonnes: globalThis.__carnet(q) };
   const opts = [...box.querySelectorAll('.opt')].map(b => b.textContent);
   const tout = [...VOCABULAIRE, ...CONVERSATION, ...REFORMULATIONS].map(e => [e.q, e.ok]);
-  for (const h of [...HISTOIRES, ...DIALOGUES]) for (const e of h.qs) tout.push([e[0], e[1]]);
+  for (const h of [...HISTOIRES, ...DIALOGUES, ...DOSSIERS]) for (const e of h.qs) tout.push([e[0], e[1]]);
   for (const s of SITUATIONS) for (const e of s.etapes) tout.push([e[0], e[1][0][0]]);
   return { q, bonnes: tout.filter(e => n(e[0]) === q && opts.includes(e[1])).map(e => e[1]) };
 }

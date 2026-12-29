@@ -256,12 +256,34 @@ scenarios['local : saisie au clavier et valeurs limites'] = async ({ nav }) => {
   await clore(a);
 };
 
+scenarios['local : lire un dossier, refaire le calcul, répondre'] = async ({ nav }) => {
+  const a = await appareil(nav, { etat: ANCIEN }), { page } = a;
+  await page.waitForSelector('#semaine button');
+  await page.evaluate(() => { location.hash = '#apprendre'; });
+  egal(await page.locator('#r-dossiers button').count(), await page.evaluate(() => DOSSIERS.length), 'dossiers affichés');
+  await page.click('#r-dossiers [data-h="d8"]');
+  egal(await page.locator('.tale h3').count(), 7, 'cinq sections, le calcul et les histoires liées');
+  verifier(await page.locator('.fig svg').isVisible() && await page.locator('.calcul ol').isHidden(), 'schéma visible, solution cachée');
+  await page.click('.calcul summary'); verifier(await page.locator('.calcul ol').isVisible(), 'solution dépliée');
+  await page.click('#lu');
+  for (let i = 0; i < 5; i++) { await repondre(page, true); await page.click('#next'); }
+  verifier((await page.textContent('#end')).includes('5/5'), 'bilan du dossier');
+  egal(await page.textContent('#e3'), 'Lire un autre dossier', 'suite proposée');
+  await page.click('#e3'); egal(await page.textContent('#where'), 'Dossier', 'autre dossier ouvert');
+  await page.click('.aussi button'); egal(await page.textContent('#where'), 'Histoires', 'histoire liée ouverte');
+  verifier((await page.textContent('.aussi')).includes('Pour aller plus loin'), 'retour vers le dossier');
+  await page.click('#quit'); await page.waitForSelector('#home:not([hidden])');
+  verifier((await page.textContent('#r-dossiers [data-h="d8"]')).includes('lu'), 'dossier marqué lu');
+  await clore(a);
+};
+
 scenarios['local : histoires de la bibliothèque'] = async ({ nav }) => {
   const a = await appareil(nav, { etat: ANCIEN }), { page } = a;
   await page.evaluate(() => { location.hash = '#apprendre'; });
-  const ids = await page.locator('.tales button').evaluateAll(l => l.map(b => b.dataset.h));
+  const ids = await page.locator('#frise button').evaluateAll(l => l.map(b => b.dataset.h));
   egal(ids.length, await page.evaluate(() => HISTOIRES.length), 'histoires listées');
   verifier(await page.evaluate(() => HISTOIRES.every(h => ['acc', 'inv', 'ing', 'txt', 'fut', 'lec'].includes(h.th) && Number.isInteger(h.an))), 'histoire sans collection ou sans année');
+  await page.click('#rayons [data-r="histoires"]');
   for (const f of await page.locator('#filtres button').evaluateAll(l => l.map(b => b.dataset.f))) {
     await page.click(`[data-f="${f}"]`);
     egal(await page.locator('#frise button').count(), await page.evaluate(f => HISTOIRES.filter(h => f === 'tout' || (f === 'af' ? h.af : h.th === f)).length, f), `filtre ${f}`);
@@ -295,7 +317,7 @@ scenarios['local : fin de partie, refaire ou changer'] = async ({ nav }) => {
   await page.click('#e3'); await page.click('#jouer');
   verifier(JSON.stringify(await jouer()) !== JSON.stringify(un), 'nouvelles questions'); verifier(await etat() !== avant, 'la nouvelle partie compte');
   await page.click('#e1');
-  await page.evaluate(() => { location.hash = '#apprendre'; }); await page.click('#frise [data-h="g1"]');
+  await page.evaluate(() => { location.hash = '#apprendre'; }); await page.click('#rayons [data-r="histoires"]'); await page.click('#frise [data-h="g1"]');
   await jouer(); const lu = 'Le cahier de chantier de la pyramide';
   await page.click('#e2'); await page.waitForSelector('.tale'); egal(await page.textContent('#q'), lu, 'même histoire'); await jouer();
   await page.click('#e3'); await page.waitForSelector('.tale'); verifier(await page.textContent('#q') !== lu, 'autre histoire'); await jouer();

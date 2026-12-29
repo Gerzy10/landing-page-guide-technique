@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplomb</title>
-<meta name="claude:search" content="Application en français pour devenir expert en génie civil, similaire à Elevate. Neuf jeux courts : 64 histoires vraies d'ouvrages, d'inventions et de grands ingénieurs, d'Afrique et du monde, du passé au futur ; conversations à écouter avec lecteur audio intégré, situations de chantier, estimations rapides, expression, vocabulaire, écrit, maths et mémoire. Cinq niveaux, de Stagiaire à Expert, parcours par compétence, test de positionnement et séance du jour. Compte facultatif pour retrouver sa progression. Brain training, quiz.">
+<meta name="claude:search" content="Application en français pour devenir expert en génie civil, similaire à Elevate. Dix-sept dossiers approfondis sur les ponts, les routes, les barrages et les grands travaux, avec schémas et calculs. Neuf jeux courts : 64 histoires vraies d'ouvrages, d'inventions et de grands ingénieurs, d'Afrique et du monde, du passé au futur ; conversations à écouter avec lecteur audio intégré, situations de chantier, estimations rapides, expression, vocabulaire, écrit, maths et mémoire. Cinq niveaux, de Stagiaire à Expert, parcours par compétence, test de positionnement et séance du jour. Compte facultatif pour retrouver sa progression. Brain training, quiz.">
 <meta name="description" content="Histoires d'ouvrages, situations de chantier, estimations rapides et art de s'exprimer : l'entraînement quotidien pour devenir expert en génie civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,14 @@ h2:focus{outline:none}
 .tales b{font-size:18px;line-height:1.25}.tales span{color:var(--mute);font-size:15px}.tales .done{color:var(--ink);font-weight:700}
 #rules{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}#rules dt{font-weight:700}#rules dd{margin:2px 0 0;color:var(--mute)}
 
+#rayons{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px;background:var(--soft);border-radius:99px;padding:5px;justify-self:start}
+#rayons button{border:0;border-radius:99px;background:none;padding:6px 20px;font-weight:700}#rayons [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#r-dossiers,#r-histoires,#r-expression{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}#r-dossiers h2{margin-top:18px}
+#r-dossiers .tales{grid-template-columns:repeat(2,minmax(0,1fr))}#r-dossiers .tales button{padding:0;overflow:hidden;grid-template-rows:auto 1fr}
+.tales .vig{background:#fff;padding:12px 12px 6px}.tales .vig svg{display:block;width:100%;height:clamp(150px,20vw,190px)}.tales .tx{color:var(--ink);display:grid;gap:2px;padding:14px 20px 18px;align-content:start}
+.fig svg text,.vig svg text{font:600 13px Figtree,system-ui,sans-serif;fill:#14203A}
+#semaine button{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:center;width:100%;text-align:left;border:0;border-radius:24px;padding:24px 26px;background:var(--c);color:var(--on)}#semaine .vig{background:#fff;border-radius:16px;padding:10px;display:block}#semaine .vig svg{display:block;width:100%;max-height:170px}#semaine .tx{display:grid;gap:6px}#semaine b{font-size:clamp(22px,3.4vw,30px);line-height:1.15;font-weight:800}#semaine .tx>span:first-child{font-weight:700}
+
 /* profil */
 #prof{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center}
 #me{display:grid;justify-items:center;text-align:center;gap:10px}
@@ -162,7 +170,10 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px}
 #pad button{border:0;border-radius:16px;font-weight:700;font-size:22px;min-height:54px}
 .sheet{border-radius:22px;padding:clamp(18px,4vw,30px)}
 table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px solid #DDE2EC;text-align:left}tr:last-child td{border:0}td:first-child,td:last-child{white-space:nowrap;font-weight:700}
-.tale{display:grid;gap:16px;font-size:18px;line-height:1.6}.tale .key{background:#FFE9E6;padding:18px 20px;border-radius:16px;font-weight:700}.tale a{color:#A8322A;font-size:15px;display:flex;align-items:center;min-height:44px}
+.tale{display:grid;gap:16px;font-size:18px;line-height:1.6}.tale .key{background:#FFE9E6;padding:18px 20px;border-radius:16px;font-weight:700}.tale h3{margin-top:14px;font-size:22px}.fig{margin:4px 0;background:#F4F6FA;border-radius:16px;padding:14px}.fig svg{display:block;width:100%;max-width:480px;margin:auto}.fig figcaption{font-size:15px;line-height:1.45;color:#55607A;margin-top:10px}
+.calcul{background:#EAF2FF;border-radius:16px;padding:18px 20px;display:grid;gap:10px}.calcul h3{margin:0}.calcul summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.calcul ol{margin:0 0 12px;padding-left:22px;font-variant-numeric:tabular-nums}
+.aussi{display:grid;gap:8px}.aussi button{border:2px solid #DDE2EC;border-radius:14px;background:none;text-align:left;padding:10px 16px;font-weight:700}.aussi span{display:block;font-weight:500;font-size:15px;color:#55607A}
+.tale a{color:#A8322A;font-size:15px;display:flex;align-items:center;min-height:44px}
 #lu{justify-self:center;margin-top:20px}
 #body{display:grid}
 #say{display:grid;gap:8px;justify-items:start}
@@ -187,7 +198,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 #games .card:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}#games{gap:12px}#games .card .t{padding:4px 14px 16px}#games b{font-size:18px}#games .card:last-child .t{padding-top:16px}
 #echelle li{grid-template-columns:44px minmax(0,1fr)}#echelle .ks{grid-column:1/-1}
 #bars div{grid-template-columns:6.6em minmax(0,1fr) 2.4em;gap:10px}
-.tales,#rules,#opts.two{grid-template-columns:minmax(0,1fr)}#filtres{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none}#filtres button{flex:none}}
+.tales,#r-dossiers .tales,#rules,#opts.two{grid-template-columns:minmax(0,1fr)}#rayons{justify-self:stretch;grid-template-columns:repeat(3,1fr)}#rayons button{padding:6px 4px;font-size:16px}#semaine button{grid-template-columns:minmax(0,1fr);padding:20px}#r-histoires{margin-inline:-16px;padding-inline:16px}#filtres{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none}#filtres button{flex:none}}
 #tabs nav{display:flex;gap:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -207,6 +218,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
     <div id="head"><div><p class="mute" id="date"></p><h1>Ta séance du jour</h1><p id="plan"></p></div><div id="week"></div></div>
     <div id="today"></div>
     <button class="main" id="go"></button>
+    <div id="semaine"></div>
   </div>
   <div class="in view" id="v-jeux" hidden>
     <h1>Tous les jeux</h1>
@@ -217,12 +229,11 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
   </div>
   <div class="in view" id="v-apprendre" hidden>
     <h1>La bibliothèque du génie</h1>
-    <p class="mute" id="lues"></p>
-    <div id="une"></div>
-    <div id="filtres" role="group" aria-label="Choisir une collection"></div>
-    <div id="frise"></div>
-    <h2>Parler comme un ingénieur</h2>
-    <dl id="rules"></dl>
+    <div id="rayons" role="group" aria-label="Choisir un rayon"></div>
+    <div id="r-dossiers"></div>
+    <div id="r-histoires"><p class="mute" id="lues"></p><div id="une"></div><div id="filtres" role="group" aria-label="Choisir une collection"></div><div id="frise"></div></div>
+    <div id="r-expression"><p class="mute">Sept règles pour parler et écrire comme un ingénieur.</p>
+    <dl id="rules"></dl></div>
   </div>
   <div class="in view" id="v-profil" hidden>
     <div id="prof"><div id="me"><div id="ring"></div><p id="pseudo" style="overflow-wrap:anywhere"></p><h1 id="grade"></h1><p id="next-grade" class="mute"></p><p id="streak"></p></div><div id="bars"></div></div>
@@ -258,6 +269,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 <script src="ingenieurs.js"></script>
 <script src="horizons.js"></script>
 <script src="complements.js"></script>
+<script src="dossiers.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
@@ -360,7 +372,7 @@ function peindre() {
   maj("reglages", `<button class="line" id="r-profil">${S.profil?.prenom ? "Modifier mon profil" : "Ajouter mon prénom"}</button>${TEST.every(k => S.idx[k] === 200) ? `<button class="line" id="r-test">Faire le test de positionnement</button>` : ""}`);
   peindreCompte();
   $("next-grade").textContent = h ? `Prochain grade : ${h[1]}, à ${h[0]}` : "Grade le plus élevé";
-  peindreBiblio();
+  peindreBiblio(); peindreDossiers();
   $("rules").innerHTML = Object.values(REGLES).map(([t,d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
   $("week").innerHTML = [6,5,4,3,2,1,0].map(d => { const t = new Date(); t.setDate(t.getDate()-d); const on = !!S.jours[jour(d)]; return `<div class="${on ? "on" : ""}"><i role="img" aria-label="${on ? "entraîné" : "pas d'entraînement"}"></i>${t.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div>`; }).join("");
   let n = 0, d = S.jours[jour()] ? 0 : 1; while (S.jours[jour(d++)]) n++;
@@ -390,6 +402,19 @@ const CLASSER = { h1:["lec",1907], h2:["lec",1940], h3:["lec",1981], h4:["ing",1
 for (const h of HISTOIRES) if (CLASSER[h.id]) [h.th, h.an] = CLASSER[h.id];
 const EPOQUES = [["Avant 1800",1800],["Le siècle des pionniers, 1800 à 1899",1900],["Les grands chantiers, 1900 à 1949",1950],["L'âge des records, 1950 à 1999",2000],["Aujourd'hui, depuis 2000",new Date().getFullYear()],["Maintenant et demain",Infinity]];
 let filtre = "tout";
+// Rayons de la bibliothèque : dossiers approfondis, histoires d'une minute, règles d'expression
+let rayon = "dossiers";
+const dossier = i => DOSSIERS.find(d => d.id === i), schema = d => d.recit.find(s => s.fig).fig;
+const minutes = d => Math.round(d.recit.flatMap(s => s.p).join(" ").split(/\s+/).length / 130) + 1;
+const nonLu = l => { const n = l.filter(x => !S.vu[x.id]); return n.length ? n : l; };
+function peindreDossiers() {
+  const fait = d => S.vu[d.id] ? ' · <span class="done">lu</span>' : "", sem = nonLu(DOSSIERS), w = sem[Math.floor(Date.now()/6048e5) % sem.length];
+  maj("rayons", [["dossiers","Dossiers"],["histoires","Histoires"],["expression","S'exprimer"]].map(([k,t]) => `<button data-r="${k}" aria-pressed="${k === rayon}">${t}</button>`).join(""));
+  for (const k of ["dossiers","histoires","expression"]) $("r-"+k).hidden = k !== rayon;
+  $("r-dossiers").innerHTML = `<p class="mute">${DOSSIERS.length} dossiers pour comprendre un ouvrage en profondeur : le problème, les choix, un schéma, un calcul à refaire et cinq questions.</p>` + Object.entries(THEMES).map(([c,[t]]) => `<section><h2>${t}</h2><div class="tales" style="margin-top:14px">${DOSSIERS.filter(d => d.cat === c).map(d => `<button data-h="${d.id}"><span class="vig">${schema(d)}</span><span class="tx"><b>${d.titre}</b><span>${d.lieu}</span><span>${minutes(d)} min${fait(d)}</span></span></button>`).join("")}</div></section>`).join("");
+  $("semaine").innerHTML = `<button data-h="${w.id}" data-k="${THEMES[w.cat][1]}"><span class="tx"><span>Dossier de la semaine · ${THEMES[w.cat][0]}</span><b>${w.titre}</b><span>${w.lieu}. ${minutes(w)} minutes, à lire ou à écouter.</span></span><span class="vig">${schema(w)}</span></button>`;
+}
+const autreDossier = () => mix(nonLu(DOSSIERS.filter(x => x.id !== G.q[0].recit?.id)))[0].id;
 const autreHistoire = () => { const l = HISTOIRES.filter(x => x.id !== G.q[0].recit?.id), n = l.filter(x => !S.vu[x.id]); return mix(n.length ? n : l)[0].id; };
 function peindreBiblio() {
   const lue = x => !!S.vu[x.id], reste = HISTOIRES.filter(x => !lue(x)), n = HISTOIRES.length - reste.length;
@@ -406,7 +431,7 @@ const DEUX = x => [x.id, "eco-"+x.id]; // une histoire lue ne revient pas aussit
 function tirer(k, h) {
   const n = niveau(k);
   if (k === "his") {
-    const x = HISTOIRES.find(e => e.id === h) || piocher(HISTOIRES, 1, 1, { cles:DEUX })[0];
+    const x = [...HISTOIRES,...DOSSIERS].find(e => e.id === h) || piocher(HISTOIRES, 1, 1, { cles:DEUX })[0];
     return x.qs.map(([q,ok,non,why],i) => ({ id:x.id+"q"+(i+1), src:x.id, recit:i ? null : x, q, ok, why, opts:mix([ok,...non]) }));
   }
   if (k === "eco") {
@@ -497,6 +522,14 @@ function compte(s, fin) {
   G.vite = () => S.chrono ? t/s : 0;
   if (S.chrono) tic = setInterval(() => { if (document.hidden) return; t -= .1; b.style.width = Math.max(0,t/s*100)+"%"; if (t <= 0) { clearInterval(tic); fin(); } }, 100);
 }
+// Corps d'un dossier : sections, schéma, calcul dont la solution se déplie
+const corps = d => d.recit.map(s => `<h3>${s.h}</h3>${s.p.map(p => `<p>${insec(p)}</p>`).join("")}${s.fig ? `<figure class="fig">${s.fig}<figcaption>${s.leg}</figcaption></figure>` : ""}`).join("") +
+  `<div class="calcul"><h3>À toi de calculer</h3><p>${insec(d.calc.q)}</p><details><summary>Voir le calcul</summary><ol>${d.calc.l.map(l => `<li>${insec(l)}</li>`).join("")}</ol><p>${insec(d.calc.r)}</p></details></div>`;
+// D'une histoire vers ses dossiers, et d'un dossier vers ses histoires
+function voisins(h) {
+  const l = h.cat ? HISTOIRES.filter(x => h.lie.includes(x.id)) : DOSSIERS.filter(d => d.lie.includes(h.id));
+  return l.length ? `<div class="aussi"><h3>${h.cat ? "À lire aussi, en une minute" : "Pour aller plus loin"}</h3>${l.map(x => `<button data-h="${x.id}">${x.titre}<span>${x.lieu}</span></button>`).join("")}</div>` : "";
+}
 function question() {
   if (G.test) $("play").dataset.k = G.k = G.q[G.i].k;
   const k = G.k, x = G.q[G.i], J = JEUX[k];
@@ -512,9 +545,9 @@ function question() {
   }
   if (x.recit && !G.lu) {
     const h = x.recit;
-    $("where").innerHTML = `<b>${J.nom}</b>`; $("how").textContent = h.lieu; $("q").textContent = h.titre;
-    $("body").innerHTML = `${LECTEUR}<div class="sheet tale" style="margin-top:14px">${h.recit.map(p => `<p>${p}</p>`).join("")}<p class="key">${h.lecon}</p><a href="${h.src}" target="_blank" rel="noopener">Source et détails (${new URL(h.src).hostname.replace("www.","")})</a></div><button class="main" id="lu">J'ai lu, questionne-moi</button>`;
-    $("lu").onclick = () => { G.lu = true; question(); scrollTo(0,0); }; charger(h.id); son.currentTime = 0; brancherSon(); compte(0); $("q").focus(); return;
+    $("where").innerHTML = `<b>${h.cat ? "Dossier" : J.nom}</b>`; $("how").textContent = h.lieu; $("q").textContent = h.titre;
+    $("body").innerHTML = `${LECTEUR}<div class="sheet tale" style="margin-top:14px">${h.cat ? corps(h) : h.recit.map(p => `<p>${p}</p>`).join("")}<p class="key">${h.lecon}</p>${[h.src].flat().map((u,i,l) => `<a href="${u}" target="_blank" rel="noopener">${l.length > 1 ? `Source ${i+1}` : "Source et détails"} (${new URL(u).hostname.replace("www.","")})</a>`).join("")}${G.biblio ? voisins(h) : ""}</div><button class="main" id="lu">J'ai lu, questionne-moi</button>`;
+    $("lu").onclick = () => { G.lu = true; question(); scrollTo(0,0); }; $("body").querySelectorAll(".aussi button").forEach(b => b.onclick = () => lancer(["his"], b.dataset.h)); charger(h.id); son.currentTime = 0; brancherSon(); compte(0); $("q").focus(); return;
   }
   if (x.carnet && !G.lu) {
     $("q").textContent = x.titre;
@@ -594,10 +627,10 @@ function bilan() {
   const texte = G.re ? `Premier essai : ${G.avant[0]} sur ${G.avant[1]}. Cette fois : ${G.ok} sur ${G.n}. C'était un entraînement, ton indice ne change pas.` : `Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${n} sur 5, ${nom(n)}. ${manque(S.idx[k])}.`;
   $("end").innerHTML = `${G.sur > 1 ? `<p><strong>${etape()} terminé</strong></p>` : ""}<h2 tabindex="-1">${titre}</h2>${anneau(G.ok/G.n*100, `${G.ok}/${G.n}`, "réussies")}${bravo}<p>${texte}</p>
     <button class="main" id="e1">${suite.length ? "Jeu suivant : " + JEUX[suite[0]].nom : G.biblio ? "Retour à la bibliothèque" : G.sur > 1 ? "Terminer la séance" : "Terminer"}</button>
-    <div class="row"><button class="line" id="e2">Refaire les mêmes questions</button><button class="line" id="e3">${AUTRE[k] || `${PAR_JEU} nouvelles questions`}</button></div>`;
+    <div class="row"><button class="line" id="e2">Refaire les mêmes questions</button><button class="line" id="e3">${dossier(G.q[0].src) ? "Lire un autre dossier" : AUTRE[k] || `${PAR_JEU} nouvelles questions`}</button></div>`;
   $("e1").onclick = () => suite.length ? lancer(suite, null, G.sur) : quitter();
   $("e2").onclick = refaire;
-  $("e3").onclick = () => G.biblio ? lancer(["his"], autreHistoire()) : lancer(G.file, null, G.sur);
+  $("e3").onclick = () => G.biblio ? lancer(["his"], dossier(G.q[0].src) ? autreDossier() : autreHistoire()) : lancer(G.file, null, G.sur);
   $("end").querySelector("h2").focus();
 }
 function quitter() {
@@ -842,7 +875,8 @@ $("go").onclick = () => lancer(reste().length ? reste() : seance(), null, seance
 $("today").onclick = $("games").onclick = e => { const b = e.target.closest(".card"); if (b) lancer([b.dataset.k]); };
 addEventListener("popstate", e => { if ((G || E) && !e.state?.jeu) quitter(); }); // bouton Retour du téléphone
 addEventListener("hashchange", () => { vue(); scrollTo(0,0); });
-$("frise").onclick = $("une").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
+$("rayons").onclick = e => { const b = e.target.closest("button"); if (!b) return; rayon = b.dataset.r; peindreDossiers(); $("rayons").querySelector(`[data-r="${rayon}"]`).focus({ preventScroll:true }); };
+$("r-dossiers").onclick = $("semaine").onclick = $("frise").onclick = $("une").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
 $("filtres").onclick = e => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f; peindreBiblio(); $("filtres").querySelector(`[data-f="${filtre}"]`).focus({ preventScroll:true }); };
 $("quit").onclick = quitter;
 $("chrono").onchange = e => { S.chrono = e.target.checked; save(); planifier(); };

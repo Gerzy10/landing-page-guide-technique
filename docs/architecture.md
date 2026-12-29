@@ -12,11 +12,12 @@ Afrique francophone. HTML/JS simple, sans étape de compilation ni dépendance.
 | `app/expert.js`, `app/recits-plus.js`, `app/afrique.js` | histoires, situations, estimations, expression |
 | `app/complements.js` | compléments : écrit, calculs, estimations, conversation, situations, dialogues |
 | `app/exploits.js`, `app/ingenieurs.js`, `app/horizons.js` | histoires : accomplissements, inventions, portraits, textes, futur (voir `docs/histoires.md`) |
+| `app/dossiers.js` | dossiers approfondis, schémas et calculs (voir `docs/dossiers.md`) |
 | `app/ecoute.js` | conversations à écouter |
 | `app/audio/<id>.mp3` | voix, produites par `outils/generer_audio.py` |
 | `serveur/` | API et base de données |
 
-Scripts classiques chargés dans l'ordre : contenu, expert, afrique, ecoute, contenu-plus, recits-plus, exploits, ingenieurs, horizons, complements, puis le moteur.
+Scripts classiques chargés dans l'ordre : contenu, expert, afrique, ecoute, contenu-plus, recits-plus, exploits, ingenieurs, horizons, complements, dossiers, puis le moteur.
 Les fichiers `-plus` complètent les tableaux existants (`VOCABULAIRE.push(...)`). Les id existants ne changent jamais.
 
 ## Niveaux

@@ -10,6 +10,7 @@ const D = chargerContenu();
 const texte = v => typeof v === 'string' && v.trim() !== '' && v === v.trim();
 const signaler = (liste, quoi) => verifier(!liste.length, `${quoi} : ${liste.slice(0, 12).join(' ; ')}${liste.length > 12 ? ` (et ${liste.length - 12} autres)` : ''}`);
 const recits = [...D.HISTOIRES.map(h => [h, h.recit.join(' ')]), ...D.DIALOGUES.map(d => [d, d.dial.map(l => l[1]).join(' ')])];
+const sonores = [...recits, ...D.DOSSIERS.map(d => [d, d.recit.flatMap(s => s.p).join(' ')])];
 const source = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
 const decouper = new Function(`${/function decouper[\s\S]*?\n}\n/.exec(source)[0]}; return decouper;`)();
 
@@ -19,17 +20,18 @@ const CHOIX = {
   con: [...D.CONVERSATION, ...D.REFORMULATIONS].map(x => [x.id, x.ok, x.non]),
   his: D.HISTOIRES.flatMap(h => h.qs.map((q, i) => [`${h.id}q${i + 1}`, q[1], q[2]])),
   eco: D.DIALOGUES.flatMap(h => h.qs.map((q, i) => [`${h.id}q${i + 1}`, q[1], q[2]])),
+  dos: D.DOSSIERS.flatMap(h => h.qs.map((q, i) => [`${h.id}q${i + 1}`, q[1], q[2]])),
   sit: D.SITUATIONS.flatMap(s => s.etapes.map((e, i) => [`${s.id}e${i + 1}`, e[1][0][0], e[1].slice(1).map(c => c[0])])),
 };
-const PLUS = { voc: 21, con: 13, his: 0, eco: 7, sit: 7 };
+const PLUS = { voc: 21, con: 13, his: 0, eco: 7, dos: 0, sit: 7 };
 
 module.exports = {
   'données : id uniques et niveaux de 1 à 5': () => {
-    const tous = [D.VOCABULAIRE, D.CONVERSATION, D.REFORMULATIONS, D.ECRIT, D.CALCULS, D.ESTIMATIONS, D.HISTOIRES, D.SITUATIONS, D.DIALOGUES].flat();
+    const tous = [D.VOCABULAIRE, D.CONVERSATION, D.REFORMULATIONS, D.ECRIT, D.CALCULS, D.ESTIMATIONS, D.HISTOIRES, D.SITUATIONS, D.DIALOGUES, D.DOSSIERS].flat();
     const vus = new Set();
     signaler(tous.filter(x => vus.has(x.id) || !vus.add(x.id)).map(x => x.id), 'id en double');
     signaler(tous.filter(x => !/^[a-z]+\d+$/.test(x.id)).map(x => String(x.id)), 'id mal formés');
-    signaler(tous.filter(x => !D.HISTOIRES.includes(x) && !(Number.isInteger(x.n) && x.n >= 1 && x.n <= 5)).map(x => x.id), 'niveau absent ou hors de 1 à 5');
+    signaler(tous.filter(x => !D.HISTOIRES.includes(x) && !D.DOSSIERS.includes(x) && !(Number.isInteger(x.n) && x.n >= 1 && x.n <= 5)).map(x => x.id), 'niveau absent ou hors de 1 à 5');
   },
   'données : schéma': () => {
     const p = [];
@@ -44,6 +46,18 @@ module.exports = {
     for (const h of D.HISTOIRES) if (h.recit.length !== 3 || !texte(h.lecon) || !/^https:\/\//.test(h.src)) p.push(h.id);
     for (const d of D.DIALOGUES) if (!d.dial.every(l => ['F', 'H'].includes(l[0]) && texte(l[1]))) p.push(d.id);
     signaler(p, 'éléments mal formés');
+  },
+  'données : dossiers': () => {
+    const p = [], h = D.HISTOIRES.map(x => x.id);
+    for (const d of D.DOSSIERS) {
+      const mots = d.recit.flatMap(s => s.p).join(' ').split(/\s+/).length;
+      if (![d.titre, d.lieu, d.lecon, d.calc.q, d.calc.r, ...d.calc.l, ...d.src].every(texte) || !['pont', 'route', 'barrage', 'travaux'].includes(d.cat)) p.push(`${d.id} : champs`);
+      if (mots < 420 || d.recit.length !== 5) p.push(`${d.id} : ${mots} mots, ${d.recit.length} sections`);
+      if (d.recit.filter(s => s.fig && texte(s.leg)).length !== 1 || d.recit.some(s => /undefined|NaN/.test(s.fig || ''))) p.push(`${d.id} : schéma`);
+      if (d.qs.length !== 5 || d.qs.some(q => q.length !== 4 || q[2].length !== 3 || ![q[0], q[1], q[3], ...q[2]].every(texte))) p.push(`${d.id} : questions`);
+      if (d.lie.some(i => !h.includes(i))) p.push(`${d.id} : histoire liée inconnue`);
+    }
+    signaler(p, 'dossiers mal formés');
   },
   'données : choix distincts': () => signaler(Object.values(CHOIX).flat().filter(([, ok, non]) => new Set([ok, ...non].map(t => t.toLowerCase())).size !== non.length + 1).map(x => x[0]), 'choix répétés'),
   'données : points des situations': () => signaler(D.SITUATIONS.flatMap(s => s.etapes.flatMap((e, i) =>
@@ -80,10 +94,10 @@ module.exports = {
     signaler(p, 'mots introuvables');
   },
   'données : un son lisible par récit, aucun orphelin': async () => {
-    const p = [], ids = recits.map(r => r[0].id);
+    const p = [], ids = sonores.map(r => r[0].id);
     const sons = fs.readdirSync(path.join(APP, 'audio')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4));
     signaler(sons.filter(s => !ids.includes(s)), 'mp3 orphelins');
-    await Promise.all(recits.map(async ([h, t]) => {
+    await Promise.all(sonores.map(async ([h, t]) => {
       try {
         const { stdout } = await lancer('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:stream=codec_name', '-of', 'json', path.join(APP, 'audio', h.id + '.mp3')]);
         const j = JSON.parse(stdout), s = Number(j.format.duration), debit = t.split(/\s+/).length / s * 60;

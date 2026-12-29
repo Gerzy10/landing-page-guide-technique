@@ -16,11 +16,12 @@ APP = Path(__file__).resolve().parent.parent / "app"
 VOIX = Path(sys.argv[1])
 
 def textes():
-    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute','recits-plus','exploits','ingenieurs','horizons','complements'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
-    console.log(JSON.stringify(new Function(c+';return {h:HISTOIRES,d:DIALOGUES}')()))"""
+    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute','recits-plus','exploits','ingenieurs','horizons','complements','dossiers'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
+    console.log(JSON.stringify(new Function(c+';return {h:HISTOIRES,d:DIALOGUES,g:DOSSIERS}')()))"""
     d = json.loads(subprocess.run(["node", "-e", js, str(APP)], check=True, capture_output=True, text=True).stdout)
     pistes = {h["id"]: [["F", h["titre"]]] + [["F", p] for p in h["recit"]] + [["F", "À retenir. " + h["lecon"]]] for h in d["h"]}
     pistes.update({x["id"]: x["dial"] for x in d["d"]})
+    pistes.update({x["id"]: [["F", x["titre"]]] + [["F", t] for s in x["recit"] for t in [s["h"] + "."] + s["p"]] + [["F", "À retenir. " + x["lecon"]]] for x in d["g"]})
     return pistes
 
 # Mots que la voix prononce mal : écriture d'origine -> écriture « à la française », pour le son seulement
@@ -43,6 +44,10 @@ LEXIQUE = {"Theodore Cooper": "Théodore Couper", "Cooper": "Couper", "Seattle":
     "Kenneth Wright": "Kénèt Raïte", "Wright": "Raïte", "Ellis Chesbrough": "Élisse Tchèzbro", "Chesbrough": "Tchèzbro", "Lake Street": "Lèïk Strite",
     "Elisha Otis": "Ilaïcha Otisse", "Otis": "Otisse", "Ralph Proctor": "Ralf Proctor", "Bouquet Canyon": "Bouquet Canionne", "Yerseke": "Yèrseuke",
     "Beatrix": "Béatrixe", "Osaka": "Ossaka", "Privernum": "Privèrnome", "Admir Masic": "Admir Machitch", "Donald Bailey": "Donald Bèïli",
+    "Firth of Forth": "Feurss of Forss", "Forth": "Forss", "la Tay": "la Té", "Thomas Bouch": "Tomasse Baoutch", "John Fowler": "Djonn Faouleur", "Fowler": "Faouleur", "Benjamin Baker": "Benjamine Béïkeur", "Baker": "Béïkeur",
+    "Akashi": "Akachi", "Kobe": "Kobé", "Awaji": "Awadji", "Tacoma": "Takoma", "John McAdam": "Djonn Mac Adame", "McAdam": "Mac Adame", "Thomas Telford": "Tomasse Telfordd",
+    "Karakoram": "Karakorame", "Khunjerab": "Kounnjérabe", "Kashgar": "Kachgar", "Abbottabad": "Abbotabade", "Attabad": "Attabade", "Hunza": "Hounza", "CBR": "C B R",
+    "Katembe": "Katemmbé", "Zimbabwe": "Zimbaboué", "Borel et Lavalley": "Borel et Lavalé", "Sedrun": "Sédroune", "Piora": "Pioora", "Illinois": "Ilinoï",
     "Matthias Koenen": "Matiasse Keunène", "Koenen": "Keunène"}
 
 def lisible(t):

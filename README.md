@@ -36,6 +36,9 @@ Les exercices sont dans `app/contenu.js`, `app/expert.js` et
 `app/afrique.js` (histoires d'ouvrages africains) : ajouter une ligne suffit pour ajouter
 une question. La progression est enregistrée dans le navigateur de l'utilisateur.
 
+Les dossiers approfondis (ponts, routes, barrages, grands travaux) sont dans
+`app/dossiers.js` ; leur format est décrit dans `docs/dossiers.md`.
+
 Les conversations à écouter sont dans `app/ecoute.js`. Les voix (`app/audio/*.mp3`)
 sont produites par `outils/generer_audio.py`, à relancer quand un texte change.
 Voix : corpus SIWIS (CC BY 4.0) et UPMC Pierre (CC BY-SA 4.0), à créditer.

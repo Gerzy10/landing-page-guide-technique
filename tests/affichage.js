@@ -47,6 +47,7 @@ for (const largeur of [360, 720, 1200]) for (const mode of ['light', 'dark']) {
     await page.click('#valider'); await controler(page, 'test', d); await passerAccueil(page);
     await page.evaluate(e => localStorage.setItem('aplomb-v1', JSON.stringify(e)), { ...niveauUniforme(3), rate: { v1: { t: 'Foisonnement', w: 'Une explication.' } }, profil: { prenom: 'Unprénomextrêmementlongsansaucuneespace', metier: 'etudes' } });
     await page.reload(); await page.waitForSelector('#compte:not([hidden])', { state: 'attached' });
+    for (const r of ['histoires', 'expression']) { await page.evaluate(() => { location.hash = '#apprendre'; }); await page.click(`#rayons [data-r="${r}"]`); await controler(page, r, d); }
     for (const v of ['jour', 'jeux', 'apprendre', 'profil']) { await page.evaluate(x => { location.hash = '#' + x; }, v); await page.waitForSelector(`#v-${v}:not([hidden])`); await controler(page, v, d); }
     for (const v of ['inscription', 'connexion']) { await page.waitForSelector(`[data-a="${v}"]`); await ouvrirCompte(page, v); await page.click('#valider'); await controler(page, v, d); await page.click('#fermer'); }
     await a.ctx.close(); egal(d, [], 'défauts');
@@ -57,6 +58,9 @@ for (const largeur of [360, 720, 1200]) for (const mode of ['light', 'dark']) {
       await page.evaluate(() => { location.hash = '#jeux'; }); await page.click(`#games [data-k="${k}"]`); await controler(page, k + '-intro', d); await page.click('#jouer');
       if (['his', 'eco', 'mem'].includes(k)) { if (k === 'mem') await page.evaluate(() => globalThis.__noter()); if (k === 'eco') await page.click('#voir'); await controler(page, k + '-ecran', d); await page.click('#lu'); }
       await controler(page, k + '-question', d); await repondre(page, k !== 'sit' && k !== 'con'); await controler(page, k + '-reponse', d); await page.click('#quit');
+    }
+    for (const k of ['d3', 'd8', 'd16']) {
+      await page.evaluate(() => { location.hash = '#apprendre'; }); await page.click(`#r-dossiers [data-h="${k}"]`); await page.click('.calcul summary'); await controler(page, k, d); await page.click('#quit');
     }
     await a.ctx.close(); egal(d, [], 'défauts');
   };
