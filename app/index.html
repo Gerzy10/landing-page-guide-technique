@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplomb</title>
-<meta name="claude:search" content="Application en français pour devenir expert en génie civil, similaire à Elevate. Neuf jeux courts : histoires d'ouvrages africains et d'ailleurs, conversations à écouter avec lecteur audio intégré, situations de chantier, estimations rapides, expression, vocabulaire, écrit, maths et mémoire. Cinq niveaux, de Stagiaire à Expert, parcours par compétence, test de positionnement et séance du jour. Compte facultatif pour retrouver sa progression. Cartes et écrans de couleurs vives, une teinte par compétence. Brain training, quiz.">
+<meta name="claude:search" content="Application en français pour devenir expert en génie civil, similaire à Elevate. Neuf jeux courts : 64 histoires vraies d'ouvrages, d'inventions et de grands ingénieurs, d'Afrique et du monde, du passé au futur ; conversations à écouter avec lecteur audio intégré, situations de chantier, estimations rapides, expression, vocabulaire, écrit, maths et mémoire. Cinq niveaux, de Stagiaire à Expert, parcours par compétence, test de positionnement et séance du jour. Compte facultatif pour retrouver sa progression. Brain training, quiz.">
 <meta name="description" content="Histoires d'ouvrages, situations de chantier, estimations rapides et art de s'exprimer : l'entraînement quotidien pour devenir expert en génie civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,10 @@ h2:focus{outline:none}
 /* apprendre */
 .tales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tales button{display:grid;gap:2px;background:var(--soft);border:0;border-radius:18px;padding:18px 20px;text-align:left;align-content:start}
+.tales em{justify-self:start;font-style:normal;font-size:13px;font-weight:700;background:var(--c);color:var(--on);border-radius:99px;padding:3px 10px;margin-bottom:6px}
+#une button{display:grid;gap:6px;width:100%;text-align:left;border:0;border-radius:24px;padding:26px 28px;background:var(--c);color:var(--on)}#une b{font-size:clamp(24px,4vw,34px);line-height:1.15}#une span{font-weight:600}
+#filtres{display:flex;flex-wrap:wrap;gap:8px;margin-block:22px 6px}#filtres button{min-height:44px;border:2px solid var(--line);border-radius:99px;background:none;padding:6px 16px;font-weight:700;color:var(--ink)}#filtres small{font-weight:500;opacity:.75}
+#filtres [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#frise h2{margin-block:28px 14px}
 .tales button:hover{background:var(--line)}
 .tales b{font-size:18px;line-height:1.25}.tales span{color:var(--mute);font-size:15px}.tales .done{color:var(--ink);font-weight:700}
 #rules{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}#rules dt{font-weight:700}#rules dd{margin:2px 0 0;color:var(--mute)}
@@ -183,7 +187,7 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 #games .card:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}#games{gap:12px}#games .card .t{padding:4px 14px 16px}#games b{font-size:18px}#games .card:last-child .t{padding-top:16px}
 #echelle li{grid-template-columns:44px minmax(0,1fr)}#echelle .ks{grid-column:1/-1}
 #bars div{grid-template-columns:6.6em minmax(0,1fr) 2.4em;gap:10px}
-.tales,#rules,#opts.two{grid-template-columns:minmax(0,1fr)}}
+.tales,#rules,#opts.two{grid-template-columns:minmax(0,1fr)}#filtres{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none}#filtres button{flex:none}}
 #tabs nav{display:flex;gap:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -212,10 +216,11 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
     <ol id="echelle"></ol>
   </div>
   <div class="in view" id="v-apprendre" hidden>
-    <h1>Histoires d'ouvrages africains</h1>
-    <div class="tales" id="tales-af"></div>
-    <h2>Histoires d'ailleurs</h2>
-    <div class="tales" id="tales"></div>
+    <h1>La bibliothèque du génie</h1>
+    <p class="mute" id="lues"></p>
+    <div id="une"></div>
+    <div id="filtres" role="group" aria-label="Choisir une collection"></div>
+    <div id="frise"></div>
     <h2>Parler comme un ingénieur</h2>
     <dl id="rules"></dl>
   </div>
@@ -249,6 +254,9 @@ table{border-collapse:collapse;width:100%}td{padding:12px 6px;border-bottom:1px 
 <script src="ecoute.js"></script>
 <script src="contenu-plus.js"></script>
 <script src="recits-plus.js"></script>
+<script src="exploits.js"></script>
+<script src="ingenieurs.js"></script>
+<script src="horizons.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
@@ -349,7 +357,7 @@ function peindre() {
   maj("reglages", `<button class="line" id="r-profil">${S.profil?.prenom ? "Modifier mon profil" : "Ajouter mon prénom"}</button>${TEST.every(k => S.idx[k] === 200) ? `<button class="line" id="r-test">Faire le test de positionnement</button>` : ""}`);
   peindreCompte();
   $("next-grade").textContent = h ? `Prochain grade : ${h[1]}, à ${h[0]}` : "Grade le plus élevé";
-  for (const [i,af] of [["tales-af",true],["tales",false]]) $(i).innerHTML = HISTOIRES.filter(x => !!x.af === af).map(x => `<button data-h="${x.id}"><b>${x.titre}</b><span>${x.lieu}${S.vu[x.id] ? ' · <span class="done">lue</span>' : ""}</span></button>`).join("");
+  peindreBiblio();
   $("rules").innerHTML = Object.values(REGLES).map(([t,d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
   $("week").innerHTML = [6,5,4,3,2,1,0].map(d => { const t = new Date(); t.setDate(t.getDate()-d); const on = !!S.jours[jour(d)]; return `<div class="${on ? "on" : ""}"><i role="img" aria-label="${on ? "entraîné" : "pas d'entraînement"}"></i>${t.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div>`; }).join("");
   let n = 0, d = S.jours[jour()] ? 0 : 1; while (S.jours[jour(d++)]) n++;
@@ -376,6 +384,23 @@ function piocher(t, n, nb, { vues = vuDe, erreur = x => S.rate[x.id], repete = f
   pris.push(...proches(libre(() => true), n).slice(0,nb-pris.length));
   while (repete && pris.length < nb && t.length) pris.push(t[pris.length % t.length]);
   return mix(pris);
+}
+// Bibliothèque : collections (couleur empruntée à une compétence), et époques de la frise
+const COLLECTIONS = { acc:["Grands accomplissements","his"], inv:["Grandes inventions","est"], ing:["Grands ingénieurs","con"], txt:["Textes marquants","ecr"], fut:["Présent et futur","voc"], lec:["Leçons à retenir","sit"] };
+const CLASSER = { h1:["lec",1907], h2:["lec",1940], h3:["lec",1981], h4:["ing",1978], h5:["inv",1911], h6:["acc",2001], h7:["lec",1976], h8:["acc",2004], h9:["lec",1963], h10:["lec",2018], h11:["acc",1914], h12:["acc",2004], h13:["acc",1436],
+  a1:["acc",2001], a2:["lec",1959], a3:["acc",1907], a4:["inv",1996], a5:["acc",1968], a6:["lec",2023], a7:["lec",2021], a8:["lec",1934], a9:["lec",1966], a10:["lec",1996], a11:["acc",1100], a12:["acc",2014], a13:["acc",2018] };
+for (const h of HISTOIRES) if (CLASSER[h.id]) [h.th, h.an] = CLASSER[h.id];
+const EPOQUES = [["Avant 1800",1800],["Le siècle des pionniers, 1800 à 1899",1900],["Les grands chantiers, 1900 à 1949",1950],["L'âge des records, 1950 à 1999",2000],["Aujourd'hui, depuis 2000",new Date().getFullYear()],["Maintenant et demain",Infinity]];
+let filtre = "tout";
+function peindreBiblio() {
+  const lue = x => !!S.vu[x.id], reste = HISTOIRES.filter(x => !lue(x)), n = HISTOIRES.length - reste.length;
+  $("lues").textContent = `${HISTOIRES.length} histoires vraies, du passé au futur. ${n ? `Tu en as lu ${n}.` : "Chacune se lit ou s'écoute en une minute."}`;
+  const choix = reste.length ? reste : HISTOIRES, u = choix[Math.floor(Date.now()/864e5) * 7 % choix.length], col = COLLECTIONS[u.th];
+  $("une").innerHTML = `<button data-h="${u.id}" data-k="${col ? col[1] : "his"}"><span>Histoire du jour${col ? " · " + col[0] : ""}</span><b>${u.titre}</b><span>${u.lieu}</span></button>`;
+  const f = [["tout","Toutes"],["af","Afrique"],...Object.entries(COLLECTIONS).map(([k,v]) => [k,v[0]])], dans = k => HISTOIRES.filter(x => k === "tout" || (k === "af" ? x.af : x.th === k));
+  maj("filtres", f.filter(([k]) => dans(k).length).map(([k,t]) => `<button data-f="${k}" aria-pressed="${k === filtre}">${t} <small>${dans(k).length}</small></button>`).join(""));
+  const l = dans(filtre).sort((a,b) => (a.an ?? 0) - (b.an ?? 0)); let debut = -Infinity;
+  $("frise").innerHTML = EPOQUES.map(([t,fin]) => { const e = l.filter(x => (x.an ?? 0) >= debut && (x.an ?? 0) < fin); debut = fin; return e.length ? `<section><h2>${t}</h2><div class="tales">${e.map(x => `<button data-h="${x.id}"><em data-k="${COLLECTIONS[x.th]?.[1] || "his"}">${COLLECTIONS[x.th]?.[0] || "Histoire"}</em><b>${x.titre}</b><span>${x.lieu}${lue(x) ? ' · <span class="done">lue</span>' : ""}</span></button>`).join("")}</div></section>` : ""; }).join("");
 }
 // Du niveau demandé vers les niveaux inférieurs, puis supérieurs
 const proches = (t, n) => { const e = x => nv(x) <= n ? n-nv(x) : 10+nv(x)-n; return t.sort((a,b) => e(a)-e(b)); };
@@ -806,7 +831,8 @@ $("go").onclick = () => lancer(reste().length ? reste() : seance());
 $("today").onclick = $("games").onclick = e => { const b = e.target.closest(".card"); if (b) lancer([b.dataset.k]); };
 addEventListener("popstate", e => { if ((G || E) && !e.state?.jeu) quitter(); }); // bouton Retour du téléphone
 addEventListener("hashchange", () => { vue(); scrollTo(0,0); });
-$("tales-af").onclick = $("tales").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
+$("frise").onclick = $("une").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
+$("filtres").onclick = e => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f; peindreBiblio(); $("filtres").querySelector(`[data-f="${filtre}"]`).focus({ preventScroll:true }); };
 $("quit").onclick = quitter;
 $("chrono").onchange = e => { S.chrono = e.target.checked; save(); planifier(); };
 addEventListener("keydown", e => {

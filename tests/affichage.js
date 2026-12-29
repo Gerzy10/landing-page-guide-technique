@@ -17,8 +17,9 @@ function examiner() {
   for (const e of document.body.querySelectorAll('*')) {
     if (!visible(e) || e.closest('svg, script')) continue;
     const r = e.getBoundingClientRect();
-    if (r.right > large + 1 || r.left < -1) p.push(`dépasse : ${nom(e)}`);
-    if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== 'inline' && !['INPUT'].includes(e.tagName)) p.push(`contenu plus large que sa boîte : ${nom(e)}`);
+    const rangee = e.closest('#filtres'); // sur téléphone, cette rangée défile exprès
+    if (!rangee && (r.right > large + 1 || r.left < -1)) p.push(`dépasse : ${nom(e)}`);
+    if (!rangee && e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== 'inline' && !['INPUT'].includes(e.tagName)) p.push(`contenu plus large que sa boîte : ${nom(e)}`);
     if (['BUTTON', 'A', 'INPUT'].includes(e.tagName) && !(e.labels?.length || e.getAttribute('aria-label') || e.textContent.trim())) p.push(`sans nom : ${nom(e)}`);
     if (e.tagName === 'BUTTON' && r.height < 44) p.push(`bouton haut de ${r.height.toFixed(0)} px : ${nom(e)}`);
     if (![...e.childNodes].some(t => t.nodeType === 3 && t.data.trim())) continue;

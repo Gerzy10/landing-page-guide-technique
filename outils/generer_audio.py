@@ -16,7 +16,7 @@ APP = Path(__file__).resolve().parent.parent / "app"
 VOIX = Path(sys.argv[1])
 
 def textes():
-    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute','recits-plus'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
+    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute','recits-plus','exploits','ingenieurs','horizons'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
     console.log(JSON.stringify(new Function(c+';return {h:HISTOIRES,d:DIALOGUES}')()))"""
     d = json.loads(subprocess.run(["node", "-e", js, str(APP)], check=True, capture_output=True, text=True).stdout)
     pistes = {h["id"]: [["F", h["titre"]]] + [["F", p] for p in h["recit"]] + [["F", "À retenir. " + h["lecon"]]] for h in d["h"]}
@@ -30,7 +30,20 @@ LEXIQUE = {"Theodore Cooper": "Théodore Couper", "Cooper": "Couper", "Seattle":
     "Arup": "Aroupe", "Vajont": "Vaillonte", "Polcevera": "Poltchévéra", "Riccardo": "Ricardo", "Djenné": "Djéné",
     "banco": "bancô", "Nyos": "Niosse", "Daniel": "Danièl", "S4": "S quatre", "S3": "S trois",
     "Akosombo": "Akossombo", "Katse": "Katsé", "Mapeleng": "Mapéleng", "Maputo": "Mapouto", "John Stevens": "Djonn Stivenss",
-    "Culebra": "Coulébra", "Brunelleschi": "Brounéleski", "Riviera": "Riviéra"}
+    "Culebra": "Coulébra", "Brunelleschi": "Brounéleski", "Riviera": "Riviéra",
+    "Imhotep": "Imotèpe", "Djéser": "Djézère", "Saqqarah": "Sakkara", "Sinan": "Sinane", "Mağlova": "Maalova",
+    "Soliman ": "Solimane ", "Emily Warren Roebling": "Émilie Ouorène Rôbligne", "Emily": "Émilie", "Roebling": "Rôbligne", "Brooklyn": "Broukline",
+    "Maillart": "Maillar", "Zuoz": "Tsouots", "Tavanasa": "Tavanaza", "Salginatobel": "Salguinatobeul", "Mokshagundam Visvesvaraya": "Mokchagoundame Vichvéchvaraya",
+    "Visvesvaraya": "Vichvéchvaraya", "la Musi": "la Moussi", "rivière Musi": "rivière Moussi", "Hyderabad": "Aïdérabade", "Fathy": "Fati",
+    "New Gourna": "Niou Gourna", "Fazlur Khan": "Fazlour Kane", "Khan": "Kane", "John Hancock": "Djonn Annkoque", "américain Time": "américain Taïme",
+    "Allyson Lawless": "Alissone Lôlesse", "Chenab": "Tchénabe", "Madhavi Latha": "Madavi Lata", "Feynman": "Faïnnmane", "Challenger": "Tchalènndjeur",
+    "Ralph Peck": "Ralf Pèk", "Peck": "Pèk", "Terzaghi": "Tertsagui", "Winchester": "Ouinntchesteur", "Imperial College": "Immpirieul Kolidj",
+    "Kansas City": "Kannzasse Siti", "Tema": "Téma", "clinker": "klinnkeur", "Wuhan": "Ouhane", "Merer": "Mérère",
+    "Tallet": "Talè", "Eupalinos": "Eupalinosse", "Samos": "Samosse", "Li Bing": "Li Bingue", "Machu Picchu": "Matchou Pitchou",
+    "Kenneth Wright": "Kénèt Raïte", "Wright": "Raïte", "Ellis Chesbrough": "Élisse Tchèzbro", "Chesbrough": "Tchèzbro", "Lake Street": "Lèïk Strite",
+    "Elisha Otis": "Ilaïcha Otisse", "Otis": "Otisse", "Ralph Proctor": "Ralf Proctor", "Bouquet Canyon": "Bouquet Canionne", "Yerseke": "Yèrseuke",
+    "Beatrix": "Béatrixe", "Osaka": "Ossaka", "Privernum": "Privèrnome", "Admir Masic": "Admir Machitch", "Donald Bailey": "Donald Bèïli",
+    "Matthias Koenen": "Matiasse Keunène", "Koenen": "Keunène"}
 
 def lisible(t):
     for a, b in LEXIQUE.items():

@@ -8,7 +8,7 @@ const vm = require('node:vm');
 
 const RACINE = path.join(__dirname, '..');
 const APP = path.join(RACINE, 'app');
-const FICHIERS = ['contenu', 'expert', 'afrique', 'ecoute', 'contenu-plus', 'recits-plus'];
+const FICHIERS = ['contenu', 'expert', 'afrique', 'ecoute', 'contenu-plus', 'recits-plus', 'exploits', 'ingenieurs', 'horizons'];
 const TABLEAUX = ['VOCABULAIRE', 'CONVERSATION', 'ECRIT', 'RELEVE', 'CALCULS', 'HISTOIRES', 'SITUATIONS', 'ESTIMATIONS', 'REGLES', 'REFORMULATIONS', 'DIALOGUES'];
 const JEUX = ['his', 'eco', 'sit', 'est', 'con', 'mem', 'mat', 'ecr', 'voc'];
 const INDICES = { 1: 200, 2: 350, 3: 550, 4: 750, 5: 900 };

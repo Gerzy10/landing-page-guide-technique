@@ -244,7 +244,13 @@ scenarios['local : histoires de la bibliothèque'] = async ({ nav }) => {
   await page.evaluate(() => { location.hash = '#apprendre'; });
   const ids = await page.locator('.tales button').evaluateAll(l => l.map(b => b.dataset.h));
   egal(ids.length, await page.evaluate(() => HISTOIRES.length), 'histoires listées');
-  await page.click('[data-h="a9"]');
+  verifier(await page.evaluate(() => HISTOIRES.every(h => ['acc', 'inv', 'ing', 'txt', 'fut', 'lec'].includes(h.th) && Number.isInteger(h.an))), 'histoire sans collection ou sans année');
+  for (const f of await page.locator('#filtres button').evaluateAll(l => l.map(b => b.dataset.f))) {
+    await page.click(`[data-f="${f}"]`);
+    egal(await page.locator('#frise button').count(), await page.evaluate(f => HISTOIRES.filter(h => f === 'tout' || (f === 'af' ? h.af : h.th === f)).length, f), `filtre ${f}`);
+  }
+  await page.click('[data-f="tout"]');
+  await page.click('#frise [data-h="a9"]');
   await page.waitForSelector('.tale');
   verifier(await page.getAttribute('.tale a', 'rel') === 'noopener', 'lien');
   await pause(100); await page.click('#quit');
