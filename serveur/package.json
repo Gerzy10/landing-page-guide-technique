@@ -1,0 +1,14 @@
+{
+  "name": "aplomb-serveur",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API et base de données d'Aplomb",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.js\"",
+    "sauvegarder": "node --disable-warning=ExperimentalWarning sauvegarder.js"
+  }
+}

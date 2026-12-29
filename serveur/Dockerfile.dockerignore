@@ -1,0 +1,8 @@
+# Lu par BuildKit à côté du Dockerfile : seuls app/ et serveur/ entrent dans l'image, jamais une base.
+*
+!app
+!serveur
+serveur/donnees
+serveur/tests
+serveur/node_modules
+**/*.db*

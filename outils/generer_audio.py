@@ -16,7 +16,7 @@ APP = Path(__file__).resolve().parent.parent / "app"
 VOIX = Path(sys.argv[1])
 
 def textes():
-    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
+    js = """const fs=require('fs');const c=['contenu','expert','afrique','ecoute','recits-plus'].map(f=>fs.readFileSync(process.argv[1]+'/'+f+'.js','utf8')).join('\\n');
     console.log(JSON.stringify(new Function(c+';return {h:HISTOIRES,d:DIALOGUES}')()))"""
     d = json.loads(subprocess.run(["node", "-e", js, str(APP)], check=True, capture_output=True, text=True).stdout)
     pistes = {h["id"]: [["F", h["titre"]]] + [["F", p] for p in h["recit"]] + [["F", "À retenir. " + h["lecon"]]] for h in d["h"]}
@@ -28,7 +28,9 @@ LEXIQUE = {"Theodore Cooper": "Théodore Couper", "Cooper": "Couper", "Seattle":
     "Hyatt Regency": "Aïatt Ridjènsi", "Citicorp": "Sitikorp", "LeMessurier": "Le Messurié", "Freyssinet": "Fréssiné",
     "John Burland": "Djonn Beurlande", "Teton": "Titonn", "bulldozers": "buldozeurs", "Mick Pearce": "Mik Pirce",
     "Arup": "Aroupe", "Vajont": "Vaillonte", "Polcevera": "Poltchévéra", "Riccardo": "Ricardo", "Djenné": "Djéné",
-    "banco": "bancô", "Nyos": "Niosse", "Daniel": "Danièl", "S4": "S quatre", "S3": "S trois"}
+    "banco": "bancô", "Nyos": "Niosse", "Daniel": "Danièl", "S4": "S quatre", "S3": "S trois",
+    "Akosombo": "Akossombo", "Katse": "Katsé", "Mapeleng": "Mapéleng", "Maputo": "Mapouto", "John Stevens": "Djonn Stivenss",
+    "Culebra": "Coulébra", "Brunelleschi": "Brounéleski", "Riviera": "Riviéra"}
 
 def lisible(t):
     for a, b in LEXIQUE.items():

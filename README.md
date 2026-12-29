@@ -39,3 +39,13 @@ une question. La progression est enregistrée dans le navigateur de l'utilisateu
 Les conversations à écouter sont dans `app/ecoute.js`. Les voix (`app/audio/*.mp3`)
 sont produites par `outils/generer_audio.py`, à relancer quand un texte change.
 Voix : corpus SIWIS (CC BY 4.0) et UPMC Pierre (CC BY-SA 4.0), à créditer.
+
+### Contenu, comptes et tests
+
+- `app/contenu-plus.js` et `app/recits-plus.js` complètent les fichiers ci-dessus. Chaque exercice porte un niveau `n`
+  de 1 (Stagiaire) à 5 (Expert). Les id existants ne changent jamais.
+- `serveur/` contient la base de données et l'API (inscription, connexion, progression). Lancer : `cd serveur && npm start`,
+  puis ouvrir http://localhost:8080. Mise en ligne : `serveur/README.md`.
+- Ouverte sans ce serveur (fichier local, GitHub Pages), l'application marche sans compte et garde la progression sur l'appareil.
+- Tests : `cd serveur && npm test` pour l'API, `node tests/lancer.js` pour l'ensemble (demande Playwright et ffprobe).
+- Architecture et contrat de l'API : `docs/architecture.md`.
