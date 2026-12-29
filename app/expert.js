@@ -100,13 +100,13 @@ const REGLES = {
   action:["Qui fait quoi, et pour quand","Une phrase sans responsable ni date n'est pas une décision."],
   doute:["Dis ton niveau de certitude","« Probable, à confirmer par un essai jeudi » vaut mieux qu'un faux « certain »."],
   public:["Parle la langue de celui qui écoute","Au collègue, le module ; à l'élu, la durée de vie de la route."],
-  critere:["Compare toujours à un critère","Une valeur seule ne dit rien. « 92 % pour 95 % exigés » dit tout."],
+  critere:["Compare toujours à un critère","Une valeur seule ne dit rien. « 12 mm de flèche pour 20 admis » dit tout."],
 };
 // Expression : phrase floue, version d'ingénieur, deux leurres, règle associée
+const CONSIGNES = { chiffre:"Rends cette phrase vérifiable.", conclusion:"Dis l'essentiel tout de suite.", fait:"Sépare ce que tu vois de ce que tu supposes.", action:"Transforme ce vœu en décision.", doute:"Dis jusqu'où tu es sûr.", public:"Parle pour qu'il comprenne.", critere:"Ajoute ce qui permet de juger." };
 const REFORMULATIONS = [
   ["x1",1,"Il y a une grosse fissure sur le mur.","Fissure verticale de 3 mm, longue de 1,20 m, mur nord, axe B.",["Une fissure très importante et inquiétante affecte le mur nord.","Le mur nord risque de s'effondrer à cause d'une fissure."],"chiffre"],
   ["x2",1,"Il faudrait que quelqu'un s'occupe du drainage.","L'entreprise cure les caniveaux avant vendredi ; je contrôle samedi.",["Le drainage devra être traité par l'équipe dans les meilleurs délais.","Tout le monde doit se sentir concerné par le drainage."],"action"],
-  ["x3",1,"Le compactage n'est pas bon.","Compactage à 92 % pour 95 % exigés : la couche est à reprendre.",["Le compactage est vraiment très insuffisant, il faut faire mieux que ça.","Le compactage est de 92 %, l'équipe a bien travaillé."],"critere"],
   ["x4",2,"Après examen des plans, visite du site et étude des essais, il apparaît qu'on peut couler.","On peut couler demain. Le ferraillage est conforme et les essais sont bons.",["Au vu de l'ensemble des éléments étudiés, rien ne semble s'opposer au coulage.","Le coulage a fait l'objet d'une analyse complète et approfondie."],"conclusion"],
   ["x5",2,"Le mur s'est fissuré parce que le sol a tassé.","Le mur est fissuré. Je suppose un tassement ; un sondage le confirmera.",["Le mur est fissuré, c'est toujours le sol dans cette zone.","Le tassement du sol a manifestement provoqué les fissures de ce mur-là."],"fait"],
   ["x6",2,"À un maire : « Le module de la plateforme est trop faible. »","Le sol est trop mou : sans renforcement, la route se dégradera vite.",["L'EV2 mesuré ne permet pas d'atteindre la classe de plateforme visée.","C'est un problème technique, nous vous tiendrons informé."],"public"],
@@ -114,4 +114,4 @@ const REFORMULATIONS = [
   ["x8",3,"Suite à divers aléas, le délai a été impacté.","Dix jours de retard : six de pluie, quatre de panne de la centrale.",["Le délai contractuel subit un glissement significatif lié aux aléas.","Le retard est dû à des causes indépendantes de notre volonté."],"chiffre"],
   ["x9",3,"Je pense qu'il faudrait peut-être envisager un renforcement.","Je recommande de renforcer la poutre P4 avant toute mise en charge.",["Il conviendrait d'étudier l'opportunité d'un éventuel renforcement.","Si vous le souhaitez, un renforcement pourrait être envisagé."],"conclusion"],
   ["x10",3,"La solution B est meilleure.","B coûte 8 % de plus que A, mais dure dix ans de plus sans gros entretien.",["La solution B offre le meilleur rapport qualité-prix du marché.","La solution B est plus moderne et nettement plus performante que la solution A."],"critere"],
-].map(([id,n,flou,ok,non,r]) => ({ id, n, q:`${flou.startsWith("À un") ? flou : `« ${flou} »`} Que dirait un ingénieur ?`, ok, non, why:`${REGLES[r][0]}. ${REGLES[r][1]}` }));
+].map(([id,n,flou,ok,non,r]) => ({ id, n, q:`${flou.startsWith("À un") ? flou : `« ${flou} »`} ${CONSIGNES[r]}`, ok, non, why:`${REGLES[r][0]}. ${REGLES[r][1]}` }));

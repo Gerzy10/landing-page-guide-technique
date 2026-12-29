@@ -10,12 +10,13 @@ Afrique francophone. HTML/JS simple, sans étape de compilation ni dépendance.
 | `app/index.html` | interface, moteur de jeu, comptes |
 | `app/contenu.js`, `app/contenu-plus.js` | vocabulaire, conversation, écrit, calculs |
 | `app/expert.js`, `app/recits-plus.js`, `app/afrique.js` | histoires, situations, estimations, expression |
+| `app/complements.js` | compléments : écrit, calculs, estimations, conversation, situations, dialogues |
 | `app/exploits.js`, `app/ingenieurs.js`, `app/horizons.js` | histoires : accomplissements, inventions, portraits, textes, futur (voir `docs/histoires.md`) |
 | `app/ecoute.js` | conversations à écouter |
 | `app/audio/<id>.mp3` | voix, produites par `outils/generer_audio.py` |
 | `serveur/` | API et base de données |
 
-Scripts classiques chargés dans l'ordre : contenu, expert, afrique, ecoute, contenu-plus, recits-plus, exploits, ingenieurs, horizons, puis le moteur.
+Scripts classiques chargés dans l'ordre : contenu, expert, afrique, ecoute, contenu-plus, recits-plus, exploits, ingenieurs, horizons, complements, puis le moteur.
 Les fichiers `-plus` complètent les tableaux existants (`VOCABULAIRE.push(...)`). Les id existants ne changent jamais.
 
 ## Niveaux
@@ -54,7 +55,7 @@ mauvais mot de passe : 403. Écritures en `application/json` (415 sinon), même 
 
 Mot de passe : 10 caractères au moins. `competence` ∈ `his eco sit est con mem mat ecr voc`.
 `etat` est l'objet que l'application garde aussi dans `localStorage["aplomb-v1"]` :
-`{ idx, jours, vu, rate, chrono, vit, profil }` (64 Ko au plus).
+`{ idx, jours, vu, der, no, rate, chrono, vit, profil }` (64 Ko au plus).
 
 Sans serveur (page ouverte seule, hébergement statique), l'application marche entièrement en local et ne montre aucun
 formulaire demandant un mot de passe.

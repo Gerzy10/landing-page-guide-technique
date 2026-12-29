@@ -58,8 +58,6 @@ ECRIT.push(
   // Niveau 1
   { id:"e17", n:1, q:"Les ouvriers porte un casque dès l'entrée du chantier.", mot:"porte", ok:"portent", why:"Le sujet est « les ouvriers » : verbe au pluriel." },
   { id:"e18", n:1, q:"Le gravier est stocké prés du portail.", mot:"prés", ok:"près", why:"« près de » prend un accent grave. Les prés sont des prairies." },
-  { id:"e19", n:1, q:"Il faut contrôlé le niveau avant de couler.", mot:"contrôlé", ok:"contrôler", why:"Après « il faut », infinitif : « il faut vendre », donc « contrôler »." },
-  { id:"e20", n:1, q:"Le chef de chantier a signer le bon de livraison.", mot:"signer", ok:"signé", why:"Après l'auxiliaire « a », participe passé : « a vendu », donc « a signé »." },
   { id:"e21", n:1, q:"La pelle et le camion son en panne depuis hier.", mot:"son", ok:"sont", why:"« étaient en panne » fonctionne : c'est le verbe être." },
   // Niveau 2
   { id:"e22", n:2, q:"Toute les fouilles sont protégées par des barrières.", mot:"Toute", ok:"Toutes", why:"« Tout » s'accorde ici avec « les fouilles », féminin pluriel." },
@@ -68,23 +66,16 @@ ECRIT.push(
   // Niveau 3
   { id:"e25", n:3, q:"Le bureau d'études reconnaît que les plans étaient erronnés.", mot:"erronnés", ok:"erronés", why:"« erroné » prend deux r et un seul n." },
   { id:"e26", n:3, q:"Tout retard entraîne l'application de pénalitées journalières.", mot:"pénalitées", ok:"pénalités", why:"Les noms féminins en « té » comme pénalité, quantité ou qualité n'ont pas de e final." },
-  { id:"e27", n:3, q:"Les dalles se sont fissuré quelques jours après le coulage.", mot:"fissuré", ok:"fissurées", why:"Ici le participe s'accorde avec le sujet : les dalles, féminin pluriel." },
   // Niveau 4
   { id:"e28", n:4, q:"Sans réponse sous huitaine, le rapport sera réputé accepter.", mot:"accepter", ok:"accepté", why:"« réputé vendu » fonctionne, pas « réputé vendre » : participe passé." },
-  { id:"e29", n:4, q:"Les mesures prises sur place ont résolues le problème de drainage.", mot:"résolues", ok:"résolu", why:"Avec « avoir », pas d'accord avec le sujet. Le complément, « le problème », est placé après." },
   { id:"e30", n:4, q:"La mission a relevé des écarts, lesquelles figurent en annexe.", mot:"lesquelles", ok:"lesquels", why:"Le pronom reprend « des écarts », masculin pluriel." },
-  { id:"e31", n:4, q:"Les contrôles se sont succédés pendant tout le bétonnage.", mot:"succédés", ok:"succédé", why:"On succède « à » quelqu'un : pas de complément direct, donc participe invariable." },
   { id:"e32", n:4, q:"Ces nouvelles mesures sont sensées réduire les accidents.", mot:"sensées", ok:"censées", why:"« censé » veut dire supposé. « sensé » veut dire raisonnable." },
   { id:"e33", n:4, q:"Le différent entre les parties sera soumis à un arbitre.", mot:"différent", ok:"différend", why:"Un désaccord est un différend, avec un d. « différent » est un adjectif." },
-  { id:"e34", n:4, q:"Passé ce délai, la réception sera prononcé sans réserve.", mot:"prononcé", ok:"prononcée", why:"Accord avec « la réception ». « Passé », placé devant le nom, reste invariable." },
   // Niveau 5
-  { id:"e35", n:5, q:"Les quantités que nous avons fait vérifiées dépassent le marché.", mot:"vérifiées", ok:"vérifier", why:"Après « faire », infinitif : « fait vendre », donc « fait vérifier ». Et « fait » reste invariable." },
   { id:"e36", n:5, q:"Les pluies qu'il y a eues en août ont retardé les remblais.", mot:"eues", ok:"eu", why:"Dans « il y a eu », le verbe est impersonnel : le participe est toujours invariable." },
-  { id:"e37", n:5, q:"Les trois heures que l'essai a durées ont bloqué la circulation.", mot:"durées", ok:"duré", why:"« trois heures » est un complément de durée, pas un complément d'objet : pas d'accord." },
   { id:"e38", n:5, q:"On retire les étais après que le laboratoire ait validé la résistance.", mot:"ait", ok:"a", why:"« après que » est suivi de l'indicatif : le fait est accompli. « avant que » appelle le subjonctif." },
   { id:"e39", n:5, q:"L'ingénieure s'est rendue compte trop tard de l'écart.", mot:"rendue", ok:"rendu", why:"Dans « se rendre compte », « compte » est le complément direct, placé après : pas d'accord." },
   { id:"e40", n:5, q:"Ces essais, quelques sévères qu'ils soient, restent indispensables.", mot:"quelques", ok:"quelque", why:"Devant un adjectif, au sens de « si », « quelque » est adverbe et invariable." },
-  { id:"e41", n:5, q:"Les deux entreprises se sont partagées les tâches du lot.", mot:"partagées", ok:"partagé", why:"Le complément direct, « les tâches », est placé après le verbe : pas d'accord." },
 );
 
 CALCULS.push(
@@ -109,7 +100,6 @@ ESTIMATIONS.push(
   // Niveau 1
   { id:"q15", n:1, f(){ const s=al(20,200,10); return estim(`Mur de ${s} m² en agglos de 40 × 20 cm. Combien d'agglos ?`, s*12.5, "agglos", `Repère : 12,5 agglos par m², hors casse. ${s} × 12,5 = ${fr(s*12.5)}.`); } },
   { id:"q16", n:1, f(){ const v=al(10,200,10); return estim(`Tu dois évacuer ${v} m³ de sol, mesurés en place. Quelle masse ?`, v*1.8, "tonnes", `Repère : un sol courant en place pèse environ 1,8 t/m³. ${v} × 1,8 = ${fr(v*1.8)} t.`); } },
-  { id:"q17", n:1, f(){ const v=al(3,40); return estim(`Tu prépares ${v} m³ de béton armé courant. Combien de sacs de ciment de 50 kg ?`, v*7, "sacs", `Repère : 350 kg de ciment par m³, soit 7 sacs. ${v} × 7 = ${v*7}.`); } },
   // Niveau 3
   { id:"q18", n:3, f(){ const d=pris([10,12,14,16,20,25]), r=Math.PI*d*d/4*.435; return estim(`Une barre HA${d} en acier B500 travaille à 435 MPa, sa limite de calcul. Quelle traction reprend-elle ?`, r, "kN", `Repère : environ d² ÷ 3, avec d en mm. Section ${Math.round(Math.PI*d*d/4)} mm² × 435 MPa ≈ ${Math.round(r)} kN.`); } },
   // Niveau 4

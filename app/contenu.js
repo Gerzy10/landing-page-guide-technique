@@ -36,7 +36,6 @@ const CONVERSATION = [
   { id:"c7", n:2, q:"Un collègue propose une variante qui te paraît sous-dimensionnée.", ok:"Quelles charges as-tu retenues ? Je trouve un moment plus élevé que le tien.", non:["Ça ne tiendra jamais, on voit au premier coup d'œil que la section est trop faible.","Pourquoi pas, c'est toi qui signes la note de calcul."], why:"Interroger l'hypothèse permet de trancher sur des chiffres, pas sur des personnes." },
   { id:"c8", n:2, q:"Un élu te demande ce qu'est un géotextile.", ok:"Un tissu qui sépare le sol mou des graviers, pour que la route ne s'enfonce pas.", non:["Une nappe non tissée aiguilletée, à fonction de séparation, de filtration et de drainage.","C'est un produit technique, l'entreprise maîtrise parfaitement."], why:"Une image et une utilité : l'interlocuteur peut le réexpliquer." },
   { id:"c9", n:3, q:"L'entreprise réclame un prix nouveau pour des travaux que tu juges inclus.", ok:"Montrez-moi l'article que vous estimez non couvert. Je vous réponds par écrit.", non:["C'est non : tout est inclus, votre demande est abusive.","On peut couper la poire en deux et avancer."], why:"Tu ramènes au contrat, sans refuser d'avance ni engager le maître d'ouvrage." },
-  { id:"c10", n:3, q:"Le client te presse de valider un remblai à 92 % quand le CCTP exige 95 %.", ok:"À 92 %, je ne peux pas valider. On recompacte et je refais l'essai demain matin.", non:["Trois points d'écart, c'est dans la marge, je peux arrondir.","Si vous m'envoyez un mail dans la journée, je valide le remblai sous votre responsabilité."], why:"Le critère est contractuel. Tu proposes le chemin le plus court vers la conformité." },
   { id:"c11", n:3, q:"En soutenance, un évaluateur pose une question dont tu ignores la réponse.", ok:"Je n'ai pas ce chiffre ici. Je peux vous dire comment nous l'établirons.", non:["C'est une bonne question, notre expérience parle pour nous.","De mémoire, ce doit être autour de 40 %, à peu près."], why:"Un chiffre inventé ruine la confiance ; une méthode claire la construit." },
   { id:"c12", n:3, q:"Deux chefs d'équipe se disputent la grue devant toi.", ok:"Dites-moi chacun votre levage et son heure limite. Je tranche ensuite.", non:["Débrouillez-vous entre vous, je ne veux pas de problème.","Le premier arrivé garde la grue, l'autre attendra son tour demain matin."], why:"Tu fais parler des besoins et des délais, puis tu décides." },
 ];
@@ -46,8 +45,6 @@ const ECRIT = [
   { id:"e1", n:1, q:"L'entreprise à livré les granulats ce matin.", mot:"à", ok:"a", why:"« a livré » : verbe avoir, sans accent. On peut dire « avait livré »." },
   { id:"e2", n:1, q:"Le béton doit être vibrer par couches successives.", mot:"vibrer", ok:"vibré", why:"Après « être », participe passé : « vendu », donc « vibré »." },
   { id:"e3", n:1, q:"La mission de contrôle et chargée de valider les essais.", mot:"et", ok:"est", why:"« était chargée » fonctionne : c'est le verbe être." },
-  { id:"e4", n:1, q:"Nous vous demandons de procédé au curage des caniveaux.", mot:"procédé", ok:"procéder", why:"Après « de », le verbe reste à l'infinitif." },
-  { id:"e5", n:1, q:"Les fouilles ont été réalisé dans les délais.", mot:"réalisé", ok:"réalisées", why:"Avec « être », accord avec le sujet : les fouilles, féminin pluriel." },
   { id:"e6", n:2, q:"Le retard est du aux fortes intempéries de juin.", mot:"du", ok:"dû", why:"Participe passé de devoir : accent au masculin singulier seulement (dû, due, dus, dues)." },
   { id:"e7", n:2, q:"Les essais ont étés interrompus par la pluie.", mot:"étés", ok:"été", why:"« été » est toujours invariable." },
   { id:"e8", n:2, q:"La couche de base présente des épaisseures insuffisantes.", mot:"épaisseures", ok:"épaisseurs", why:"Épaisseur, largeur, longueur, hauteur : pas de e final." },
@@ -61,11 +58,29 @@ const ECRIT = [
   { id:"e16", n:3, q:"Les travaux débuteront dès que l'accès sera libre, quant bien même il pleuvrait.", mot:"quant", ok:"quand", why:"« quand bien même » s'écrit avec un d ; « quant » est toujours suivi de « à »." },
 ];
 
-// Mémoire : éléments combinés au hasard pour former un carnet de visite
-const RELEVE = {
-  constats: ["Nid-de-poule","Fissure longitudinale","Caniveau obstrué","Affaissement","Dalle cassée","Regard sans tampon","Ornière","Rive épaufrée"],
-  mesures: ["0,40 m","0,65 m","0,90 m","1,20 m","1,80 m","2,50 m","3,10 m","4,20 m"],
-};
+// Mémoire : des carnets de nature différente. cols = [repère, objet, valeur], tirés au hasard ; {} reçoit l'objet ou le repère.
+const RELEVES = [
+  { titre:"Tournée d'inspection de la route", q:["Quel constat au {} ?","Quelle longueur pour « {} » ?","Où se trouve « {} » ?"], cols:[
+    ["PK 1+150","PK 2+400","PK 3+875","PK 5+250","PK 6+600","PK 8+325","PK 9+700","PK 11+050","PK 12+475"],
+    ["nid-de-poule","fissure longitudinale","caniveau obstrué","affaissement","dalle cassée","ornière","rive épaufrée","talus érodé","joint ouvert","accotement creusé"],
+    ["0,40 m","0,65 m","0,90 m","1,20 m","1,80 m","2,50 m","3,10 m","4,20 m","5,60 m"]] },
+  { titre:"Livraisons de demain", q:["Que livre-t-on à {} ?","Où décharge-t-on « {} » ?","À quelle heure arrive « {} » ?"], cols:[
+    ["7 h 15","8 h 30","9 h 45","11 h 00","12 h 10","14 h 20","15 h 40","16 h 50"],
+    ["ciment","sable","aciers","buses","coffrages","gravier","géotextile","pavés","tuyaux"],
+    ["portail nord","portail sud","quai 1","quai 2","dépôt","parking","cour","aire de tri"]] },
+  { titre:"Campagne de sondages", q:["Quel terrain au {} ?","À quelle profondeur trouve-t-on « {} » ?","Quel sondage a rencontré « {} » ?"], cols:[
+    ["sondage S1","sondage S2","sondage S3","sondage S4","sondage S5","sondage S6","sondage S7","sondage S8"],
+    ["argile molle","sable fin","latérite","rocher altéré","vase","gravier propre","limon","marne"],
+    ["1,20 m","2,40 m","3,50 m","4,80 m","6,00 m","7,30 m","9,10 m","12,50 m"]] },
+  { titre:"Coulages de la semaine", q:["Quand a-t-on coulé « {} » ?","Quel béton a été livré {} ?","Quel ouvrage a été coulé {} ?"], cols:[
+    ["voile nord","radier","poteau P4","longrine L2","dalle haute","escalier","acrotère","semelle S6"],
+    ["lundi matin","lundi soir","mardi matin","mardi soir","mercredi matin","jeudi matin","jeudi soir","vendredi matin"],
+    ["C20, 9 m³","C25, 6 m³","C25, 14 m³","C30, 8 m³","C30, 21 m³","C35, 5 m³","C35, 17 m³","C40, 11 m³"]] },
+  { titre:"Équipes sur le site", q:["Quelle tâche dirige {} ?","Dans quelle zone se fait « {} » ?","Qui dirige « {} » ?"], cols:[
+    ["Awa","Koffi","Mariam","Serge","Ibrahim","Chantal","Moussa","Nadia"],
+    ["ferraillage","coffrage","maçonnerie","étanchéité","terrassement","peinture","plomberie","carrelage"],
+    ["bloc A","bloc B","cour sud","toiture","sous-sol","hall","entrée nord","atelier"]] },
+];
 
 // Maths : chaque fonction tire un énoncé. r = réponse, u = unité, tol = tolérance relative
 const al = (min, max, pas = 1) => +(min + pas * Math.floor(Math.random() * ((max - min) / pas + 1.0001))).toFixed(4);

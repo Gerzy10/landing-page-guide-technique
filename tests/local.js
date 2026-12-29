@@ -157,6 +157,23 @@ scenarios['local : passage de niveau'] = async ({ nav }) => {
   }
 };
 
+scenarios['local : deux parties de suite ne reposent pas les mêmes questions'] = async ({ nav }) => {
+  const a = await appareil(nav, { etat: { ...ANCIEN, idx: Object.fromEntries(JEUX.map(k => [k, 600])) } }), { page } = a;
+  await espionner(page);
+  // Tout faux : même une erreur doit attendre quelques parties avant de revenir
+  for (const k of ['voc', 'ecr', 'sit']) {
+    const vus = [];
+    for (let n = 0; n < 3; n++) {
+      const avant = (await etatDe(page)).vu; await jouer(page, k, () => false); await finir(page); const apres = (await etatDe(page)).vu;
+      vus.push(...Object.keys(apres).filter(i => apres[i] !== avant[i]));
+    }
+    egal(vus.length, new Set(vus).size, `${k} : questions revenues trop tôt`);
+  }
+  const e = await etatDe(page); verifier(e.no > 9 && Object.keys(e.der).length > 30, 'dernière apparition non enregistrée');
+  await page.reload(); await page.waitForSelector('#home:not([hidden])');
+  egal((await etatDe(page)).der, e.der, 'dernières apparitions perdues au rechargement');
+  await clore(a);
+};
 scenarios['local : bornes de l’indice et niveau perdu'] = async ({ nav }) => {
   const e = niveauUniforme(1); e.idx.voc = 995; e.idx.ecr = 5; e.idx.con = 305;
   const a = await appareil(nav, { etat: e }), { page } = a;
