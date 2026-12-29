@@ -257,4 +257,35 @@ scenarios['local : histoires de la bibliothèque'] = async ({ nav }) => {
   await clore(a);
 };
 
+scenarios['local : fin de partie, refaire ou changer'] = async ({ nav }) => {
+  const a = await appareil(nav, { etat: ANCIEN }), { page } = a;
+  const jouer = async () => { // répond au hasard et rend les questions vues
+    const vues = [];
+    for (;;) {
+      await page.waitForSelector('#opts button:visible, #lu:visible, #end:visible');
+      if (await page.isVisible('#end')) return vues;
+      if (await page.isVisible('#lu')) { await page.click('#lu'); continue; }
+      vues.push(await page.textContent('#q')); await page.click('#opts button >> nth=0'); await page.click('#next');
+    }
+  };
+  const etat = () => page.evaluate(() => { const { idx, vu, rate } = JSON.parse(localStorage['aplomb-v1']); return JSON.stringify({ idx, vu, rate }); });
+  await page.evaluate(() => { location.hash = '#jeux'; });
+  await page.click('#games [data-k="voc"]'); await page.click('#jouer');
+  const un = await jouer(), avant = await etat();
+  await page.click('#e2'); verifier((await page.textContent('#where')).includes('entraînement'), 'mention entraînement');
+  egal(await jouer(), un, 'mêmes questions, même ordre'); egal(await etat(), avant, 'refaire ne change rien à la progression');
+  verifier((await page.textContent('#end')).includes('Premier essai'), 'comparaison');
+  await page.click('#e3'); await page.click('#jouer');
+  verifier(JSON.stringify(await jouer()) !== JSON.stringify(un), 'nouvelles questions'); verifier(await etat() !== avant, 'la nouvelle partie compte');
+  await page.click('#e1');
+  await page.evaluate(() => { location.hash = '#apprendre'; }); await page.click('#frise [data-h="g1"]');
+  await jouer(); const lu = 'Le cahier de chantier de la pyramide';
+  await page.click('#e2'); await page.waitForSelector('.tale'); egal(await page.textContent('#q'), lu, 'même histoire'); await jouer();
+  await page.click('#e3'); await page.waitForSelector('.tale'); verifier(await page.textContent('#q') !== lu, 'autre histoire'); await jouer();
+  await page.click('#e1'); await page.waitForSelector('#frise');
+  await page.evaluate(() => { location.hash = '#jour'; }); await page.click('#go');
+  verifier(/jeu \d sur 4/.test(await page.textContent('#where')), 'place dans la séance');
+  await clore(a);
+};
+
 module.exports = scenarios;

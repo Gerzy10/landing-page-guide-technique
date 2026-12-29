@@ -392,6 +392,7 @@ const CLASSER = { h1:["lec",1907], h2:["lec",1940], h3:["lec",1981], h4:["ing",1
 for (const h of HISTOIRES) if (CLASSER[h.id]) [h.th, h.an] = CLASSER[h.id];
 const EPOQUES = [["Avant 1800",1800],["Le siècle des pionniers, 1800 à 1899",1900],["Les grands chantiers, 1900 à 1949",1950],["L'âge des records, 1950 à 1999",2000],["Aujourd'hui, depuis 2000",new Date().getFullYear()],["Maintenant et demain",Infinity]];
 let filtre = "tout";
+const autreHistoire = () => { const l = HISTOIRES.filter(x => x.id !== G.q[0].recit?.id), n = l.filter(x => !S.vu[x.id]); return mix(n.length ? n : l)[0].id; };
 function peindreBiblio() {
   const lue = x => !!S.vu[x.id], reste = HISTOIRES.filter(x => !lue(x)), n = HISTOIRES.length - reste.length;
   $("lues").textContent = `${HISTOIRES.length} histoires vraies, du passé au futur. ${n ? `Tu en as lu ${n}.` : "Chacune se lit ou s'écoute en une minute."}`;
@@ -480,12 +481,20 @@ function brancherSon() {
 }
 ["play","pause","timeupdate","loadedmetadata","error","ended"].forEach(e => son.addEventListener(e, majSon));
 son.addEventListener("ended", () => finSon && finSon());
-const lancer = (file, h) => { G = { file, k:file[0], i:0, q:tirer(file[0], h), ok:0, tot:0, n:0, av:{...S.idx} }; ouvrir(); h ? question() : intro(); scrollTo(0,0); };
+// `sur` : nombre de jeux de la séance, 1 pour un jeu lancé seul. `h` : histoire choisie dans la bibliothèque.
+const lancer = (file, h, sur = file.length) => { G = { file, sur, biblio:!!h, k:file[0], i:0, q:tirer(file[0], h), ok:0, n:0, av:{...S.idx} }; ouvrir(); h ? question() : intro(); scrollTo(0,0); };
+// Mêmes questions, réponses remélangées. Les solutions viennent d'être vues : ni indice, ni historique, ni erreurs à revoir ne changent.
+function refaire() {
+  G = { ...G, i:0, avant:G.avant || [G.ok, G.n], ok:0, n:0, re:true, lu:false, bilan:false, fini:false, av:{...S.idx}, q:G.q.map(x => x.opts ? { ...x, opts:mix(x.opts) } : x) };
+  ouvrir(); question(); scrollTo(0,0);
+}
+const etape = () => `Séance du jour · jeu ${G.sur-G.file.length+1} sur ${G.sur}`;
+const AUTRE = { his:"Lire une autre histoire", eco:"Écouter un autre récit", sit:"Une autre situation", mem:"Un autre relevé" };
 const entree = () => { try { if (!history.state?.jeu) history.pushState({ jeu:1 }, ""); } catch {} };
 const ouvrir = () => { entree(); $("home").hidden = $("plein").hidden = true; $("play").hidden = false; $("play").dataset.k = G.k; };
 function intro() {
   const J = JEUX[G.k]; G.intro = true; $("ask").hidden = $("end").hidden = true; $("say").innerHTML = ""; $("intro").hidden = false;
-  $("where").textContent = G.file.length > 1 ? `Encore ${G.file.length} jeux` : "";
+  $("where").textContent = G.sur > 1 ? etape() : "";
   $("intro").innerHTML = `${dessin(G.k)}<h2 tabindex="-1">${J.nom}</h2><p>${J.but}</p><ol class="pas">${NIVEAUX.map(([,n],j) => `<li class="${j+1 === niveau(G.k) ? "ici" : ""}"${j+1 === niveau(G.k) ? ' aria-current="step"' : ""}><i><u style="width:${plein(S.idx[G.k],j+1)}%"></u></i>${n}</li>`).join("")}</ol><p>Niveau ${niveau(G.k)} sur 5. ${manque(S.idx[G.k])}.${J.s && S.chrono ? " Jeu chronométré." : ""}</p><button class="main" id="jouer">Jouer</button>`;
   $("jouer").onclick = () => { question(); scrollTo(0,0); }; $("intro").querySelector("h2").focus();
 }
@@ -498,7 +507,7 @@ function question() {
   if (G.test) $("play").dataset.k = G.k = G.q[G.i].k;
   const k = G.k, x = G.q[G.i], J = JEUX[k];
   G.fini = G.intro = false; $("intro").hidden = true; $("ask").hidden = false; $("end").hidden = true; $("say").innerHTML = "";
-  $("where").innerHTML = `<b>${G.test ? "Test" : J.nom}</b> · ${G.i+1} sur ${total()}`; $("how").textContent = J.how;
+  $("where").innerHTML = `<b>${G.test ? "Test" : J.nom}</b> · ${G.i+1} sur ${total()}${G.re ? " · entraînement" : ""}`; $("how").textContent = J.how;
   taire();
   if (x.ecoute && !G.lu) {
     const h = x.ecoute, suite = () => { G.lu = true; question(); scrollTo(0,0); };
@@ -558,7 +567,7 @@ function repondre(r, b) {
   $("body").querySelectorAll("button").forEach(e => { e.disabled = true; if (!num && e.textContent === (k === "ecr" ? x.mot : x.ok)) e.classList.add("yes"); });
   if (!bon && b) b.classList.add(pts ? "mid" : "no");
   G.n++; if (bon) G.ok++;
-  if (G.test) noterTest(k, bon); else {
+  if (G.test) noterTest(k, bon); else if (!G.re) {
   S.idx[k] = Math.max(0, Math.min(1000, S.idx[k] + (bon ? 14 + Math.round(8*G.vite()) : pts ? 4 : -10)));
   if (x.src && !G.i) { S.vu[x.src] = (S.vu[x.src] || 0) + 1; if (k === "eco") S.vu.eco = (S.vu.eco || 0) + 1; }
   if (x.id) {
@@ -576,6 +585,7 @@ function repondre(r, b) {
 function suivant() {
   if (++G.i < total()) return question();
   if (G.test) return bilan();
+  if (G.re) return bilan();
   const j = S.jours[jour()] = S.jours[jour()] || []; if (!j.includes(G.k)) j.push(G.k); save(); resultat({ competence:G.k, reussies:G.ok, total:G.n, indice:S.idx[G.k] }); planifier();
   bilan();
 }
@@ -586,10 +596,15 @@ function bilan() {
   $("end").hidden = false;
   const moy = o => Math.round(IDS.reduce((a,e) => a+o[e],0) / IDS.length), n = niveau(k), monte = n > niv(G.av[k]), grade = niv(moy(S.idx)) > niv(moy(G.av));
   const bravo = monte || grade ? `<div class="bravo">${monte ? `<b>Niveau ${n} atteint en ${JEUX[k].nom}</b><p>${NIVEAUX[n-1][2]} : voilà ce qui t'attend maintenant.</p>` : ""}${grade ? `<p><strong>Ton grade général passe à ${nom(niv(moy(S.idx)))}.</strong></p>` : ""}</div>` : "";
-  $("end").innerHTML = `<h2 tabindex="-1">${monte ? `Bravo, te voilà ${nom(n)}` : G.ok === G.n ? "Sans faute" : G.ok*2 > G.n ? "Solide" : "On consolide"}</h2>${anneau(G.ok/G.n*100, `${G.ok}/${G.n}`, "réussies")}${bravo}<p>Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${n} sur 5, ${nom(n)}. ${manque(S.idx[k])}.</p><div class="row"><button class="main" id="e1">${suite.length ? "Continuer : " + JEUX[suite[0]].nom : "Terminer"}</button><button class="line" id="e2">Rejouer</button></div>`;
-  $("e1").onclick = () => suite.length ? lancer(suite) : quitter();
-  $("e2").onclick = () => lancer(G.file);
-  $("end").firstChild.focus();
+  const titre = monte ? `Bravo, te voilà ${nom(n)}` : G.ok === G.n ? "Sans faute" : G.ok*2 > G.n ? "Solide" : "On consolide";
+  const texte = G.re ? `Premier essai : ${G.avant[0]} sur ${G.avant[1]}. Cette fois : ${G.ok} sur ${G.n}. C'était un entraînement, ton indice ne change pas.` : `Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${n} sur 5, ${nom(n)}. ${manque(S.idx[k])}.`;
+  $("end").innerHTML = `${G.sur > 1 ? `<p><strong>${etape()} terminé</strong></p>` : ""}<h2 tabindex="-1">${titre}</h2>${anneau(G.ok/G.n*100, `${G.ok}/${G.n}`, "réussies")}${bravo}<p>${texte}</p>
+    <button class="main" id="e1">${suite.length ? "Jeu suivant : " + JEUX[suite[0]].nom : G.biblio ? "Retour à la bibliothèque" : G.sur > 1 ? "Terminer la séance" : "Terminer"}</button>
+    <div class="row"><button class="line" id="e2">Refaire les mêmes questions</button><button class="line" id="e3">${AUTRE[k] || `${PAR_JEU} nouvelles questions`}</button></div>`;
+  $("e1").onclick = () => suite.length ? lancer(suite, null, G.sur) : quitter();
+  $("e2").onclick = refaire;
+  $("e3").onclick = () => G.biblio ? lancer(["his"], autreHistoire()) : lancer(G.file, null, G.sur);
+  $("end").querySelector("h2").focus();
 }
 function quitter() {
   taire(); clearInterval(tic); if (G) planifier(); G = null; accueil(); scrollTo(0,0);
@@ -827,7 +842,7 @@ addEventListener("storage", e => {
 
 $("echelle").onclick = e => { const b = e.target.closest("button"); if (b) lancer([b.dataset.k]); };
 $("reglages").onclick = e => { if (e.target.id === "r-profil") ouvrirE("profil"); if (e.target.id === "r-test") lancerTest(); };
-$("go").onclick = () => lancer(reste().length ? reste() : seance());
+$("go").onclick = () => lancer(reste().length ? reste() : seance(), null, seance().length);
 $("today").onclick = $("games").onclick = e => { const b = e.target.closest(".card"); if (b) lancer([b.dataset.k]); };
 addEventListener("popstate", e => { if ((G || E) && !e.state?.jeu) quitter(); }); // bouton Retour du téléphone
 addEventListener("hashchange", () => { vue(); scrollTo(0,0); });
