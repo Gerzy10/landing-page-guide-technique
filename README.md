@@ -27,9 +27,10 @@ Settings → Pages → Source : « Deploy from a branch », branche `main`, doss
 
 ## Application « Aplomb » (prototype)
 
-`app/` contient un prototype d'entraînement quotidien pour ingénieurs en génie
-civil : vocabulaire, conversation, écrit, maths et mémoire. Ouvrir
+`app/` contient un prototype pour devenir expert en génie civil : histoires
+d'ouvrages, situations de chantier, estimations rapides, expression, vocabulaire,
+écrit, maths et mémoire. Ouvrir
 `app/index.html` ; aucune installation nécessaire.
 
-Les exercices sont dans `app/contenu.js` : ajouter une ligne suffit pour ajouter
+Les exercices sont dans `app/contenu.js` et `app/expert.js` : ajouter une ligne suffit pour ajouter
 une question. La progression est enregistrée dans le navigateur de l'utilisateur.

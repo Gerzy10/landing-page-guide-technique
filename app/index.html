@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplomb</title>
-<meta name="claude:search" content="Application d'entraînement quotidien en français pour ingénieurs en génie civil. On y joue à des mini-jeux de vocabulaire technique, conversation de chantier, écrit, calcul mental et mémoire, avec niveaux et suivi des erreurs. Un immeuble en construction sur fond jaune montre la progression. Brain training, quiz, similaire à Elevate.">
-<meta name="description" content="Cinq minutes par jour pour affûter vocabulaire, conversation, écrit, calcul et mémoire d'ingénieur en génie civil.">
+<meta name="claude:search" content="Application en français pour devenir expert en génie civil. On y lit de grandes histoires d'ouvrages, on tranche des situations de chantier, on s'exerce aux estimations rapides, à l'expression, au vocabulaire, à l'écrit, au calcul et à la mémoire. Un immeuble en construction sur fond jaune montre la progression. Brain training, quiz, similaire à Elevate.">
+<meta name="description" content="Histoires d'ouvrages, situations de chantier, estimations rapides et art de s'exprimer : l'entraînement quotidien pour devenir expert en génie civil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,11 +39,11 @@ h2:focus{outline:none}
 #site{position:relative;padding-top:clamp(150px,18vw,200px)}
 #crane{position:absolute;right:0;bottom:0;height:100%;width:100%;pointer-events:none}
 #floors{position:relative;width:84%}
-.floor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;width:100%;padding:10px 14px 12px;background:var(--wall);color:#fff;border:0;border-top:9px solid var(--slab);text-align:left;align-items:center}
+.floor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;width:100%;padding:6px 14px 9px;background:var(--wall);color:#fff;border:0;border-top:7px solid var(--slab);text-align:left;align-items:center}
 .floor:hover{filter:brightness(1.18)}
 .floor b{font-family:Montserrat,sans-serif}.floor small{font-size:14px;font-variant-numeric:tabular-nums}
 .win{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
-.win i{height:20px;background:var(--off)}.win i.on{background:var(--lit)}
+.win i{height:13px;background:var(--off)}.win i.on{background:var(--lit)}
 #ground{height:18px;background:var(--clay)}
 
 #below{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-block:48px}
@@ -55,12 +55,19 @@ label.sw{display:flex;gap:12px;align-items:center;min-height:44px}
 label.sw input{width:22px;height:22px;accent-color:var(--clay)}
 #miss{list-style:none;margin:0;padding:0}
 #miss li{padding:12px 0;border-top:1px solid var(--line)}#miss li p{color:var(--mute);font-size:16px}
+#lib{background:var(--soft)}#lib .in{padding-block:48px;display:grid;gap:22px}
+#tales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px;margin-bottom:26px}
+#tales button{display:grid;gap:2px;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;text-align:left;align-content:start}
+#tales b{font-size:18px}#tales button:hover b{text-decoration:underline}#tales span{color:var(--mute);font-size:15px}#tales .done{color:var(--good);font-weight:600}
+#rules{margin:0;columns:2 340px;column-gap:40px}#rules div{break-inside:avoid;padding-bottom:18px}#rules dt{font-weight:700}#rules dd{margin:2px 0 0;color:var(--mute)}
+.tale{display:grid;gap:16px;font-size:18px;line-height:1.6;justify-items:start}.tale .key{background:var(--sky);color:var(--sky-ink);padding:18px 20px;border-radius:10px;font-weight:600}.tale a{color:var(--clay);font-size:15px}
+.ctx{margin-bottom:16px}
 .mute{color:var(--mute)}
 
 #play .in{max-width:760px;padding-block:20px 48px;display:grid;gap:22px}
 #top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--clay)}
-#q{min-height:84px;text-wrap:balance}
+#q{text-wrap:balance}
 #opts{display:grid;gap:12px}
 #opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt{background:var(--soft);border:2px solid transparent;border-radius:10px;padding:14px 18px;text-align:left;font-weight:500;overflow-wrap:anywhere}
@@ -81,7 +88,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
 #end .row{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:680px){
 #sky .in,#below{grid-template-columns:minmax(0,1fr);gap:12px}#below{gap:44px}
-#pitch{padding-bottom:0}#site{padding-top:110px}#floors{width:88%}
+#pitch{padding-bottom:0}#site{padding-top:150px}#floors{width:88%}
 #opts.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -90,8 +97,8 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
   <div id="sky"><div class="in">
     <div id="pitch">
       <p class="name">Aplomb</p>
-      <h1>Cinq minutes pour garder l'aplomb</h1>
-      <p>L'entraînement quotidien des ingénieurs en génie civil : les mots, la parole, l'écrit, le calcul et la mémoire.</p>
+      <h1>Deviens l'expert qu'on écoute</h1>
+      <p>Chaque jour, une histoire ou une situation de chantier, une estimation rapide et un exercice d'expression.</p>
       <p id="plan"></p>
       <button class="main" id="go"></button>
     </div>
@@ -107,7 +114,9 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
   </div><div id="ground"></div></div>
   <div class="in" id="below">
     <section>
-      <h2>Ta semaine</h2>
+      <h2 id="grade"></h2>
+      <p id="next-grade" class="mute"></p>
+      <h3>Ta semaine</h3>
       <div id="week"></div>
       <p id="streak"></p>
       <label class="sw"><input type="checkbox" id="chrono"> Jouer avec le chronomètre</label>
@@ -118,6 +127,12 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
       <ul id="miss"></ul>
     </section>
   </div>
+  <div id="lib"><div class="in">
+    <h2>Les histoires</h2>
+    <div id="tales"></div>
+    <h2>Parler comme un ingénieur</h2>
+    <dl id="rules"></dl>
+  </div></div>
 </main>
 <main id="play" hidden><div class="in">
   <div id="top"><span id="where"></span><button class="line" id="quit">Quitter</button></div>
@@ -131,35 +146,45 @@ table{border-collapse:collapse;width:100%}td,th{padding:12px 8px;border-bottom:1
   <div id="end" hidden></div>
 </div></main>
 <script src="contenu.js"></script>
+<script src="expert.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), CLE = "aplomb-v1", PAR_JEU = 5;
 const JEUX = {
+  his:{ nom:"Histoires", how:"Ce qu'il faut en retenir", s:0 },
+  sit:{ nom:"Situations", how:"Que décides-tu ?", s:0 },
+  est:{ nom:"Estimations", how:"Vise l'ordre de grandeur, à 25 % près", s:60 },
+  con:{ nom:"Expression", how:"Choisis la meilleure formulation", s:45 },
   mem:{ nom:"Mémoire", how:"Retiens le carnet de visite", s:20 },
   mat:{ nom:"Maths", how:"Calcule de tête", s:60 },
   ecr:{ nom:"Écrit", how:"Touche le mot fautif", s:30 },
-  con:{ nom:"Conversation", how:"Choisis la meilleure réponse", s:45 },
   voc:{ nom:"Vocabulaire", how:"Trouve le mot juste", s:20 },
 };
-const IDS = Object.keys(JEUX), BANQUE = { voc:VOCABULAIRE, con:CONVERSATION, ecr:ECRIT, mat:CALCULS };
+const IDS = Object.keys(JEUX), BANQUE = { voc:VOCABULAIRE, con:[...CONVERSATION,...REFORMULATIONS], ecr:ECRIT, mat:CALCULS, est:ESTIMATIONS };
+const NUM = k => k === "mat" || k === "est", GRADES = [[0,"Stagiaire"],[300,"Ingénieur junior"],[450,"Ingénieur confirmé"],[650,"Ingénieur principal"],[850,"Expert"]];
 const vide = () => ({ idx:Object.fromEntries(IDS.map(k => [k,200])), jours:{}, vu:{}, rate:{}, chrono:true });
 let S = vide();
-try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || "{}") }; } catch {}
+try { const v = JSON.parse(localStorage.getItem(CLE) || "{}"); S = { ...S, ...v, idx:{ ...S.idx, ...v.idx } }; } catch {}
 const save = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
 const jour = (d = 0) => { const t = new Date(); t.setDate(t.getDate() - d); return [t.getFullYear(), t.getMonth()+1, t.getDate()].map(x => String(x).padStart(2,"0")).join("-"); };
 const mix = t => { t = [...t]; for (let i = t.length; i > 1;) { const j = Math.floor(Math.random()*i--); [t[i],t[j]] = [t[j],t[i]]; } return t; };
 const niveau = k => S.idx[k] < 400 ? 1 : S.idx[k] < 700 ? 2 : 3;
 
-// Séance du jour : trois domaines, en tournant sur les cinq
-const seance = () => { const n = Math.floor(new Date(jour()+"T12:00").getTime() / 864e5); return [0,1,2].map(i => IDS[(n*3+i) % 5]); };
+// Séance du jour : un récit ou une situation, une estimation, l'expression, puis une compétence de base
+const seance = () => { const n = Math.floor(new Date(jour()+"T12:00").getTime() / 864e5); return [n%2 ? "his" : "sit", "est", "con", ["voc","ecr","mat","mem"][n%4]]; };
 const reste = () => seance().filter(k => !(S.jours[jour()] || []).includes(k));
 
 function accueil() {
   $("home").hidden = false; $("play").hidden = true;
   const r = reste();
   $("plan").textContent = r.length ? "Au programme : " + r.map(k => JEUX[k].nom.toLowerCase()).join(", ") + "." : "Séance du jour terminée. Touche un étage pour continuer.";
-  $("go").textContent = !r.length ? "Refaire une séance" : r.length < 3 ? "Reprendre la séance" : "Commencer la séance";
+  $("go").textContent = !r.length ? "Refaire une séance" : r.length < 4 ? "Reprendre la séance" : "Commencer la séance";
   $("floors").innerHTML = IDS.map(k => `<button class="floor" data-k="${k}"><b>${JEUX[k].nom}</b><small>${S.idx[k]} / 1000</small><span class="win" aria-hidden="true">${Array.from({length:10},(_,i) => `<i class="${i < Math.floor(S.idx[k]/100) ? "on" : ""}"></i>`).join("")}</span></button>`).join("");
+  const moy = Math.round(IDS.reduce((a,k) => a+S.idx[k],0) / IDS.length), g = GRADES.findLastIndex(x => moy >= x[0]), h = GRADES[g+1];
+  $("grade").textContent = GRADES[g][1];
+  $("next-grade").textContent = `Indice moyen ${moy} sur 1000.` + (h ? ` Prochain grade : ${h[1]}, à ${h[0]}.` : "");
+  $("tales").innerHTML = HISTOIRES.map(x => `<button data-h="${x.id}"><b>${x.titre}</b><span>${x.lieu}${S.vu[x.id] ? ' · <span class="done">lue</span>' : ""}</span></button>`).join("");
+  $("rules").innerHTML = Object.values(REGLES).map(([t,d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
   $("week").innerHTML = [6,5,4,3,2,1,0].map(d => { const t = new Date(); t.setDate(t.getDate()-d); const on = !!S.jours[jour(d)]; return `<div class="${on ? "on" : ""}"><i role="img" aria-label="${on ? "entraîné" : "pas d'entraînement"}"></i>${t.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div>`; }).join("");
   let n = 0, d = S.jours[jour()] ? 0 : 1; while (S.jours[jour(d++)]) n++;
   $("streak").textContent = n ? `${n} jour${n > 1 ? "s" : ""} d'affilée.` : "Joue aujourd'hui pour lancer ta série.";
@@ -170,14 +195,23 @@ function accueil() {
 }
 
 // Tirage : erreurs passées d'abord, puis questions les moins vues, au niveau atteint
-function tirer(k) {
+function tirer(k, h) {
+  const moinsVu = t => mix(t).sort((a,b) => (S.vu[a.id] || 0)-(S.vu[b.id] || 0))[0];
+  if (k === "his") {
+    const x = HISTOIRES.find(e => e.id === h) || moinsVu(HISTOIRES);
+    return x.qs.map(([q,ok,non,why],i) => ({ id:x.id+"q"+(i+1), src:x.id, recit:i ? null : x, q, ok, why, opts:mix([ok,...non]) }));
+  }
+  if (k === "sit") {
+    const x = moinsVu(SITUATIONS.filter(e => e.n <= niveau(k)));
+    return x.etapes.map(([q,c],i) => ({ id:x.id+"e"+(i+1), src:x.id, ctx:i ? x.titre : x.ctx, q, ok:c[0][0], why:c[0][2], choix:Object.fromEntries(c.map(e => [e[0],e])), opts:mix(c.map(e => e[0])) }));
+  }
   if (k === "mem") return carnet();
   const n = niveau(k); let dispo = mix(BANQUE[k].filter(x => x.n <= n));
   // Trop peu d'exercices à ce niveau : les calculs se répètent avec d'autres nombres, le reste pioche au niveau suivant
-  if (dispo.length < PAR_JEU) dispo = k === "mat" ? [...dispo, ...mix(dispo)] : mix(BANQUE[k].filter(x => x.n <= n+1));
+  if (dispo.length < PAR_JEU) dispo = NUM(k) ? [...dispo, ...mix(dispo)] : mix(BANQUE[k].filter(x => x.n <= n+1));
   const poids = x => (S.rate[x.id] ? -100 : 0) + (S.vu[x.id] || 0)*2 - x.n;
   return mix(dispo.sort((a,b) => poids(a)-poids(b)).slice(0,PAR_JEU)).map(x => {
-    if (k === "mat") return { id:x.id, tol:.01, ...x.f() };
+    if (NUM(k)) return { id:x.id, tol:.01, ...x.f() };
     if (k === "ecr") return { ...x };
     return { ...x, opts:mix([x.ok,...x.non]) };
   });
@@ -192,9 +226,9 @@ function carnet() {
 }
 
 let G = null, tic = 0;
-const lancer = file => { G = { file, k:file[0], i:0, q:tirer(file[0]), ok:0, tot:0, n:0, av:{...S.idx} }; $("home").hidden = true; $("play").hidden = false; question(); scrollTo(0,0); };
+const lancer = (file, h) => { G = { file, k:file[0], i:0, q:tirer(file[0], h), ok:0, tot:0, n:0, av:{...S.idx} }; $("home").hidden = true; $("play").hidden = false; question(); scrollTo(0,0); };
 function compte(s, fin) {
-  clearInterval(tic); let t = s; const b = $("bar").firstChild; b.style.width = "100%"; $("bar").style.visibility = S.chrono ? "" : "hidden";
+  clearInterval(tic); if (!s) { $("bar").hidden = true; G.vite = () => 0; return; } $("bar").hidden = false; let t = s; const b = $("bar").firstChild; b.style.width = "100%"; $("bar").style.visibility = S.chrono ? "" : "hidden";
   G.vite = () => S.chrono ? t/s : 0;
   if (S.chrono) tic = setInterval(() => { if (document.hidden) return; t -= .1; b.style.width = Math.max(0,t/s*100)+"%"; if (t <= 0) { clearInterval(tic); fin(); } }, 100);
 }
@@ -202,6 +236,12 @@ function question() {
   const k = G.k, x = G.q[G.i], J = JEUX[k];
   G.fini = false; $("ask").hidden = false; $("end").hidden = true; $("say").innerHTML = "";
   $("where").innerHTML = `<b>${J.nom}</b> · ${G.i+1} sur ${G.q.length}`; $("how").textContent = J.how;
+  if (x.recit && !G.lu) {
+    const h = x.recit;
+    $("where").innerHTML = `<b>${J.nom}</b>`; $("how").textContent = h.lieu; $("q").textContent = h.titre;
+    $("body").innerHTML = `<div class="tale">${h.recit.map(p => `<p>${p}</p>`).join("")}<p class="key">${h.lecon}</p><a href="${h.src}" target="_blank" rel="noopener">Source et détails (${new URL(h.src).hostname.replace("www.","")})</a><button class="main" id="lu">J'ai lu, questionne-moi</button></div>`;
+    $("lu").onclick = () => { G.lu = true; question(); scrollTo(0,0); }; compte(0); $("q").focus(); return;
+  }
   if (x.carnet && !G.lu) {
     $("q").textContent = "Observe ces relevés";
     $("body").innerHTML = `<table><tbody>${x.carnet.map(l => `<tr><td>${l.p}</td><td>${l.c}</td><td>${l.m}</td></tr>`).join("")}</tbody></table><button class="main" id="lu" style="margin-top:20px">J'ai mémorisé</button>`;
@@ -210,21 +250,21 @@ function question() {
   }
   if (k === "mem") $("how").textContent = "Réponds de mémoire";
   $("q").textContent = k === "ecr" ? "Une erreur s'est glissée dans cette phrase" : x.q;
-  if (k === "mat") {
+  if (NUM(k)) {
     G.v = "";
     $("body").innerHTML = `<div id="calc"><div id="out"><span id="val" aria-live="polite">0</span><small>${x.u}</small></div><div id="pad">${[7,8,9,4,5,6,1,2,3,",",0,"←"].map(c => `<button data-c="${c}"${c === "←" ? ' aria-label="Effacer"' : ""}>${c}</button>`).join("")}</div><button class="main" id="val-ok">Valider</button></div>`;
     $("pad").onclick = e => e.target.dataset.c && touche(e.target.dataset.c);
     $("val-ok").onclick = () => touche("ok");
   } else {
     const mots = k === "ecr" ? x.q.match(/[\p{L}'’\-]+['’](?=\p{L})|[\p{L}\-]+|[.,]/gu) : x.opts;
-    $("body").innerHTML = `<div id="${k === "ecr" ? "words" : "opts"}" class="${k === "con" ? "" : "two"}"></div>`;
-    const box = $("body").firstChild;
+    $("body").innerHTML = `${x.ctx ? `<p class="ctx">${x.ctx}</p>` : ""}<div id="${k === "ecr" ? "words" : "opts"}" class="${k === "voc" || k === "mem" ? "two" : ""}"></div>`;
+    const box = $("body").lastChild;
     mots.forEach(m => { const b = document.createElement(/^[.,]$/.test(m) ? "span" : "button"); b.textContent = m; if (b.tagName === "BUTTON") { b.className = "opt"; b.onclick = () => repondre(m, b); } box.append(b); });
   }
   compte(J.s, () => repondre(null)); $("q").focus();
 }
 function touche(c) {
-  if (!G || G.fini || G.k !== "mat" || !$("val")) return;
+  if (!G || G.fini || !NUM(G.k) || !$("val")) return;
   if (c === "ok") { if (G.v) repondre(parseFloat(G.v.replace(",","."))); return; }
   if (c === "←") G.v = G.v.slice(0,-1);
   else if (G.v.length < 9 && !(c === "," && G.v.includes(","))) G.v += c === "," && !G.v ? "0," : c;
@@ -232,18 +272,22 @@ function touche(c) {
 }
 function repondre(r, b) {
   if (G.fini) return; G.fini = true; clearInterval(tic);
-  const k = G.k, x = G.q[G.i], bon = k === "mat" ? r !== null && Math.abs(r-x.r) <= Math.abs(x.r)*x.tol + 1e-6 : r === (k === "ecr" ? x.mot : x.ok);
-  $("body").querySelectorAll("button").forEach(e => { e.disabled = true; if (k !== "mat" && e.textContent === (k === "ecr" ? x.mot : x.ok)) e.classList.add("yes"); });
+  const k = G.k, x = G.q[G.i], num = NUM(k), pts = x.choix && r ? x.choix[r][1] : 0, bon = num ? r !== null && Math.abs(r-x.r) <= Math.abs(x.r)*x.tol + 1e-6 : r === (k === "ecr" ? x.mot : x.ok);
+  $("body").querySelectorAll("button").forEach(e => { e.disabled = true; if (!num && e.textContent === (k === "ecr" ? x.mot : x.ok)) e.classList.add("yes"); });
   if (!bon && b) b.classList.add("no");
   G.n++; if (bon) G.ok++;
-  S.idx[k] = Math.max(0, Math.min(1000, S.idx[k] + (bon ? 14 + Math.round(8*G.vite()) : -10)));
+  S.idx[k] = Math.max(0, Math.min(1000, S.idx[k] + (bon ? 14 + Math.round(8*G.vite()) : pts ? 4 : -10)));
+  if (x.src && !G.i) S.vu[x.src] = (S.vu[x.src] || 0) + 1;
   if (x.id) {
     S.vu[x.id] = (S.vu[x.id] || 0) + 1; delete S.rate[x.id];
-    if (!bon) S.rate[x.id] = { t:k === "ecr" ? `« ${x.mot} » s'écrit ici « ${x.ok} »` : k === "voc" ? x.ok : x.q, w:k === "con" ? `« ${x.ok} » ${x.why}` : k === "voc" ? `${x.q} ${x.why}` : x.why };
+    if (!bon) S.rate[x.id] = { t:k === "ecr" ? `« ${x.mot} » s'écrit ici « ${x.ok} »` : k === "voc" ? x.ok : x.q, w:k === "con" || k === "sit" || k === "his" ? `« ${x.ok} » ${x.why}` : k === "voc" ? `${x.q} ${x.why}` : x.why };
   }
   save();
   const fin = G.i + 1 === G.q.length;
-  $("say").innerHTML = `<b class="${bon ? "g" : "b"}">${bon ? "Exact" : r === null ? "Temps écoulé" : "Pas tout à fait"}</b><p>${k === "ecr" ? `Il faut écrire « ${x.ok} ». ` : ""}${x.why}</p><button class="main" id="next">${fin ? "Terminer" : "Suivant"}</button>`;
+  const ecart = num && r !== null ? Math.round(Math.abs(r-x.r)/x.r*100) : 0;
+  const titre = r === null ? "Temps écoulé" : k === "est" ? (bon ? (ecart <= 10 ? "Excellent coup d'œil" : "Bon ordre de grandeur") : "Hors de l'ordre de grandeur") + `, écart ${ecart} %` : k === "sit" ? ["Risqué","Défendable","Bien décidé"][pts] : bon ? "Exact" : "Pas tout à fait";
+  const suite = k === "sit" && !bon ? `${x.choix[r][2]}</p><p><strong>Mieux :</strong> « ${x.ok} » ` : "";
+  $("say").innerHTML = `<b class="${bon ? "g" : "b"}">${titre}</b><p>${suite}${k === "ecr" ? `Il faut écrire « ${x.ok} ». ` : ""}${x.why}</p><button class="main" id="next">${fin ? "Terminer" : "Suivant"}</button>`;
   $("next").onclick = suivant; $("next").focus(); $("say").scrollIntoView({ block:"nearest" });
 }
 function suivant() {
@@ -255,7 +299,7 @@ function bilan() {
   const k = G.k, d = S.idx[k]-G.av[k], suite = G.file.slice(1);
   G.bilan = true; $("ask").hidden = true; $("say").innerHTML = ""; $("where").innerHTML = `<b>${JEUX[k].nom}</b>`;
   $("end").hidden = false;
-  $("end").innerHTML = `<h2 tabindex="-1">${G.ok === G.n ? "Sans faute" : G.ok >= 3 ? "Solide" : "On consolide"}</h2><strong>${G.ok}/${G.n}</strong><p>Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${niveau(k)} sur 3.</p><div class="row"><button class="main" id="e1">${suite.length ? "Continuer : " + JEUX[suite[0]].nom : "Voir le chantier"}</button><button class="line" id="e2">Rejouer</button></div>`;
+  $("end").innerHTML = `<h2 tabindex="-1">${G.ok === G.n ? "Sans faute" : G.ok*2 > G.n ? "Solide" : "On consolide"}</h2><strong>${G.ok}/${G.n}</strong><p>Ton indice passe de ${G.av[k]} à ${S.idx[k]} (${d >= 0 ? "+" : "−"}${Math.abs(d)}). Niveau ${niveau(k)} sur 3.</p><div class="row"><button class="main" id="e1">${suite.length ? "Continuer : " + JEUX[suite[0]].nom : "Voir le chantier"}</button><button class="line" id="e2">Rejouer</button></div>`;
   $("e1").onclick = () => suite.length ? lancer(suite) : quitter();
   $("e2").onclick = () => lancer(G.file);
   $("end").firstChild.focus();
@@ -264,10 +308,11 @@ function quitter() { clearInterval(tic); G = null; accueil(); scrollTo(0,0); }
 
 $("go").onclick = () => lancer(reste().length ? reste() : seance());
 $("floors").onclick = e => { const b = e.target.closest(".floor"); if (b) lancer([b.dataset.k]); };
+$("tales").onclick = e => { const b = e.target.closest("button"); if (b) lancer(["his"], b.dataset.h); };
 $("quit").onclick = quitter;
 $("chrono").onchange = e => { S.chrono = e.target.checked; save(); };
 addEventListener("keydown", e => {
-  if (!G || G.k !== "mat" || G.fini || e.ctrlKey || e.metaKey) return;
+  if (!G || !NUM(G.k) || G.fini || e.ctrlKey || e.metaKey) return;
   if (/^[0-9]$/.test(e.key)) touche(e.key);
   else if (e.key === "," || e.key === ".") touche(",");
   else if (e.key === "Backspace") touche("←");
